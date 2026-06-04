@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# ROS 2 / colcon
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+
+# Simulation outputs
+simulation/results/*
+simulation/logs/*
+!simulation/results/.gitkeep
+!simulation/logs/.gitkeep
+
+# ML data and model artifacts
+ml/datasets/raw/*
+ml/datasets/interim/*
+ml/datasets/processed/*
+ml/models/artifacts/*
+!ml/datasets/raw/.gitkeep
+!ml/datasets/interim/.gitkeep
+!ml/datasets/processed/.gitkeep
+!ml/models/artifacts/.gitkeep
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
