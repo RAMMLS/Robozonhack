@@ -1,27 +1,9 @@
 # Backlog
 
-## Product
-
-- Уточнить целевые категории товара и правила маршрутизации.
-- Описать демонстрационный сценарий на 3-5 минут.
-- Согласовать KPI, которые попадут в финальную презентацию.
-
-## ML
-
-- Подготовить синтетический датасет SKU/габаритов/категорий.
-- Описать mock inference и будущий контракт real inference.
-- Добавить baseline для классификации категории или направления.
-
-## Simulation / ROS 2
-
-- Собрать базовый ROS 2 пакет.
-- Добавить Gazebo world с конвейером и отводами.
-- Реализовать события переполнения и затора.
-- Добавить rosbag запись демонстрационного сценария.
-
-## Presentation
-
-- Подготовить схему конструкции.
-- Собрать короткое видео симуляции.
-- Сформулировать экономический эффект: меньше ручной сортировки, меньше простоев, выше throughput.
-
+- Add automated launch test when ROS 2 is available in CI.
+- Add dynamic filter actuation in Gazebo on top of the current fixed arc
+  contact-physics stand.
+- Add a pusher/selector URDF with joint states and timing envelopes.
+- Add STL mesh marker mode presets for presentation and cube marker mode for
+  performance testing.
+- Add parameter sweep script for belt speed and item rate.

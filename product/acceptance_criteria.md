@@ -1,23 +1,21 @@
-# Критерии приемки демо
+# Acceptance Criteria
 
-## Минимальный уровень
-
-- Репозиторий имеет разделение по командам.
-- ROS 2 workspace собирается через `colcon build`.
-- Симуляция запускает поток товаров без Gazebo.
-- В ROS-топиках видны входящие товары, решения маршрутизации, состояние конвейера и метрики.
-- Есть сценарий `simulation/scenarios/pzpn_warehouse.yaml`.
-
-## Хороший уровень
-
-- Gazebo показывает сортировочную линию, отводы и тару.
-- Сценарий позволяет менять интенсивность потока, категории и вероятности заторов.
-- Есть запись rosbag для повторяемого теста.
-- ML mock можно заменить реальным inference endpoint без изменения продуктового сценария.
-
-## Отличный уровень
-
-- Есть панель оператора или отчет по KPI.
-- Добавлен сценарий аварии: переполнение тары, остановка линии, восстановление.
-- Команда может сравнить две конструкции сортировщика по throughput и числу ошибок.
-
+- `colcon build --symlink-install --packages-select robozon_conveyor_sim`
+  builds the ROS 2 package in a sourced ROS 2 environment.
+- `ros2 launch robozon_conveyor_sim roller_conveyor_physics.launch.py`
+  starts the Gazebo contact-physics scene.
+- Gazebo shows one 90-degree arc conveyor with steerable C/D/B roller zones,
+  transfer plates and physical divert chutes.
+- Gazebo joint state topics show nonzero roller spin velocity, and item poses
+  move without the Python kinematic node.
+- `ros2 launch robozon_conveyor_sim roller_conveyor.launch.py` starts the
+  fast logic simulation and RViz scene.
+- RViz shows one logic conveyor with 36 long rollers.
+- Each roller has visible spin and steering motion through `/joint_states`.
+- Three filter stages steer their rollers to 45 degrees for routes C, D and B.
+- Boxes and STL-derived objects move along the conveyor as independent items.
+- The node publishes `/joint_states` at the configured tick rate.
+- The node publishes JSON metrics and events for repeatable analysis.
+- Unit tests validate classification, 45-degree stage steering, deterministic
+  simulation and asset availability without requiring ROS 2.
+- Scenario parameters can be changed without code edits.

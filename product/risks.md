@@ -1,10 +1,15 @@
-# Риски
+# Risks
 
-| Риск | Вероятность | Влияние | Митигирование |
-| --- | --- | --- | --- |
-| Не успеем точную физику Gazebo | Средняя | Среднее | Сначала логическая симуляция ROS-топиков, затем 3D |
-| ML не получит датасет | Высокая | Среднее | Использовать mock inference и schema contract |
-| Сценарий будет слишком абстрактным | Средняя | Высокое | PM фиксирует реальные ограничения: тара, линии, поток |
-| Команды начнут менять формат данных по-разному | Средняя | Высокое | Все изменения через `ml/data_contracts/product_item.schema.json` |
-| Демо сломается на разных машинах | Средняя | Высокое | Docker + pinned ROS 2 distro |
-
+- Gazebo Sim now validates contact physics for rotating rollers and rigid-body
+  items, but friction, damping, item mass and contact solver parameters still
+  need calibration against a real prototype.
+- The Gazebo physics stand now has commanded C/D/B steerable roller zones and
+  powered divert chutes. The current demo controller pre-commands the zones;
+  automatic item tracking and per-item switching is the next control layer.
+- RViz MarkerArray remains useful for timing and routing logic, but it is not
+  the contact-physics source of truth.
+- Mesh markers for large STL files can reduce visualization FPS. Cube markers
+  remain the default for stable 60 Hz observation.
+- Classification uses catalog metadata, not computer vision inference. This is
+  enough for routing-theory checks, but CV integration remains separate work.
+- ROS 2 must be installed and sourced on the review machine for launch testing.

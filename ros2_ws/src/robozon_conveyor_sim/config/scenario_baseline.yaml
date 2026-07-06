@@ -1,0 +1,18 @@
+conveyor:
+  length_m: 4.2
+  width_m: 0.5
+  height_m: 0.7
+  belt_speed_mps: 0.45
+  tick_hz: 60.0
+  roller_count: 36
+  roller_diameter_m: 0.064
+  spawn_rate_per_min: 24.0
+  decision_latency_s: 0.12
+  actuator_latency_s: 0.18
+  filter_angle_deg: 45.0
+  roller_steer_rate_radps: 5.2
+  deflection_efficiency: 0.92
+  min_gap_m: 0.38
+  jam_gap_m: 0.16
+  max_items: 16
+  random_seed: 7

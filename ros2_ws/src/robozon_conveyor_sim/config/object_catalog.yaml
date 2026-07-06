@@ -1,0 +1,78 @@
+objects:
+  - name: "Korob 300x200x200"
+    source_name: "Короб 300х200х200.stl"
+    dimensions_mm: [301.0, 200.5, 200.0]
+    circular_section: false
+    mass_kg: 0.55
+    color: [0.16, 0.43, 0.82]
+    mesh: "Stl/Короб 300х200х200.stl"
+  - name: "Korob 400x400x300"
+    source_name: "Короб 400х400х300.stl"
+    dimensions_mm: [401.0, 300.5, 400.0]
+    circular_section: false
+    mass_kg: 0.85
+    color: [0.92, 0.48, 0.18]
+    mesh: "Stl/Короб 400х400х300.stl"
+  - name: "Bottle"
+    source_name: "Бутылка.stl"
+    dimensions_mm: [91.2, 305.0, 91.3]
+    circular_section: true
+    mass_kg: 0.24
+    color: [0.40, 0.73, 0.52]
+    mesh: "Stl/Бутылка.stl"
+  - name: "Cylinder"
+    source_name: "Цилиндр.stl"
+    dimensions_mm: [435.0, 43.0, 50.0]
+    circular_section: true
+    mass_kg: 0.32
+    color: [0.58, 0.34, 0.95]
+    mesh: "Stl/Цилиндр.stl"
+  - name: "Lunchbox"
+    source_name: "ЛанчБокс.stl"
+    dimensions_mm: [201.0, 62.3, 152.4]
+    circular_section: false
+    mass_kg: 0.36
+    color: [0.21, 0.60, 0.74]
+    mesh: "Stl/ЛанчБокс.stl"
+  - name: "Puff"
+    source_name: "Пуфик.stl"
+    dimensions_mm: [488.9, 264.0, 488.9]
+    circular_section: false
+    mass_kg: 1.35
+    color: [0.95, 0.60, 0.18]
+    mesh: "Stl/Пуфик.stl"
+  - name: "Plate"
+    source_name: "Тарелка.stl"
+    dimensions_mm: [209.5, 26.5, 209.4]
+    circular_section: true
+    mass_kg: 0.21
+    color: [0.63, 0.49, 0.92]
+    mesh: "Stl/Тарелка.stl"
+  - name: "Helmet"
+    source_name: "Шлем.stl"
+    dimensions_mm: [279.6, 297.1, 356.3]
+    circular_section: false
+    mass_kg: 0.72
+    color: [0.18, 0.64, 0.52]
+    mesh: "Stl/Шлем.stl"
+  - name: "Detergent"
+    source_name: "Моющее средство.STL"
+    dimensions_mm: [259.0, 278.2, 179.2]
+    circular_section: false
+    mass_kg: 0.68
+    color: [0.18, 0.52, 0.90]
+    mesh: "Stl/Моющее средство.STL"
+  - name: "Pen"
+    source_name: "Ручка.stl"
+    dimensions_mm: [9.0, 13.2, 148.5]
+    circular_section: true
+    mass_kg: 0.03
+    color: [0.84, 0.34, 0.30]
+    mesh: "Stl/Ручка.stl"
+  - name: "Bag"
+    source_name: "Мешок.stl"
+    dimensions_mm: [182.8, 174.8, 199.3]
+    circular_section: false
+    mass_kg: 0.62
+    color: [0.69, 0.58, 0.42]
+    mesh: "Stl/Мешок.stl"

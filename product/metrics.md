@@ -1,17 +1,15 @@
-# Метрики проекта
+# Metrics
 
-## Операционные KPI
+The simulation tracks metrics needed to defend engineering choices:
 
-- `throughput_items_per_min` - обработанных товаров в минуту.
-- `overflow_rate` - доля товаров, отправленных в overflow.
-- `jam_events` - количество событий затора.
-- `manual_inspection_rate` - доля товаров, отправленных на ручную проверку.
-- `lane_load` - загрузка каждой линии.
+- `processed_count` - completed items.
+- `active_count` - items currently on the conveyor.
+- `throughput_per_hour` - simulated throughput.
+- `average_cycle_time_s` - average time from spawn to exit.
+- `roller_rpm` - derived from belt speed and roller diameter.
+- `jam_count` - detected close-gap blocking events.
+- `late_decisions` - items reaching their target filter stage before the decision is ready.
+- `missed_filters` - classified items that reached fallback exit without being filtered.
+- `route_b`, `route_c`, `route_d` - route distribution.
 
-## Инженерные KPI
-
-- время сборки ROS 2 workspace;
-- число воспроизводимых сценариев;
-- покрытие сценариями штатного и аварийного поведения;
-- стабильность формата данных между ML и симуляцией.
-
+The ROS node publishes these values on `/robozon/conveyor/metrics` as JSON.

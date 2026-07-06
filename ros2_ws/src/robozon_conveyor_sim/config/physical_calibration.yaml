@@ -1,0 +1,32 @@
+calibration:
+  profile: roller_conveyor_lab_v0
+  status: uncalibrated
+  status_reason: "No measured prototype trajectory has been supplied yet."
+  measurements:
+    required: true
+    real_trajectory_csv: measurements/real_trajectory_template.csv
+    simulated_trajectory_csv: measurements/simulated_trajectory.csv
+    frame_id: world
+    route_labels: [main, C, D, B]
+  acceptance:
+    max_xy_error_m: 0.005
+    max_z_error_m: 0.005
+    max_yaw_error_rad: 0.05236
+    max_route_time_error_s: 0.100
+    min_samples_per_item: 5
+  physical_parameters:
+    roller_radius_m: 0.032
+    roller_length_m: 0.580
+    main_roller_count: 61
+    circular_patch_roller_count: 11
+    circular_patch_pitch_m: 0.078
+    belt_speed_mps: 0.500
+    divert_angle_deg: 45.0
+    physics_step_s: 0.001
+    contact:
+      roller_item_mu: 2.2
+      item_item_mu: 1.6
+      contact_kp: 500000
+      contact_kd: 80
+      contact_max_vel: 0.050
+      contact_min_depth: 0.002

@@ -1,0 +1,8 @@
+# Replace this template with measured prototype tracking data.
+# Required columns:
+# time_s,item_id,x_m,y_m,z_m,yaw_rad,route
+# route is one of: main,C,D,B.
+time_s,item_id,x_m,y_m,z_m,yaw_rad,route
+0.000,queue_wrong_dimensions_00,-1.950,-0.070,0.854,-0.750,main
+0.500,queue_wrong_dimensions_00,-1.800,-0.060,0.854,-0.700,main
+1.000,queue_wrong_dimensions_00,-1.650,-0.040,0.854,-0.650,C

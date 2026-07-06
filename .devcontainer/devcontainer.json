@@ -1,6 +1,6 @@
 {
   "name": "Robozonhack ROS 2 Jazzy",
-  "dockerComposeFile": "../docker/compose.yaml",
+  "dockerComposeFile": "../docker-compose.yml",
   "service": "ros2",
   "workspaceFolder": "/workspace",
   "shutdownAction": "stopCompose",
@@ -14,4 +14,3 @@
     }
   }
 }
-

@@ -1,0 +1,33 @@
+services:
+  ros2:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: robozonhack-ros2-jazzy
+    container_name: robozonhack-ros2
+    working_dir: /workspace
+    command: ["/bin/bash", "/workspace/docker/run_ros2_physics.sh"]
+    environment:
+      ROBOZON_GUI: "${ROBOZON_GUI:-true}"
+      DISPLAY: "${DISPLAY:-}"
+      QT_X11_NO_MITSHM: "1"
+      LIBGL_ALWAYS_SOFTWARE: "1"
+      MESA_GL_VERSION_OVERRIDE: "3.3"
+      RMW_IMPLEMENTATION: "rmw_fastrtps_cpp"
+    ports:
+      - "8080:6080"
+      - "5900:5900"
+    volumes:
+      - .:/workspace
+      - ros2_build:/workspace/ros2_ws/build
+      - ros2_install:/workspace/ros2_ws/install
+      - ros2_log:/workspace/ros2_ws/log
+    shm_size: "1gb"
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
+
+volumes:
+  ros2_build:
+  ros2_install:
+  ros2_log:

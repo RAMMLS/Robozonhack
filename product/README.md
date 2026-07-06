@@ -1,13 +1,10 @@
-# Product / PM зона
+# Product Notes
 
-Эта папка фиксирует, что именно команда должна доказать в проекте: цели, ТЗ, критерии приемки, метрики и порядок демонстрации.
+This folder describes the current ROS 2 conveyor simulation deliverable.
 
-## Файлы
-
-- `brief.md` - короткое описание продукта и целевого эффекта.
-- `requirements.md` - ТЗ и ограничения.
-- `acceptance_criteria.md` - что считаем готовой демонстрацией.
-- `metrics.md` - KPI для симуляции и инженерной оценки.
-- `backlog.md` - начальный backlog по командам.
-- `risks.md` - риски конструкции и проекта.
-
+- `brief.md` - what the stand proves.
+- `requirements.md` - functional and ROS 2 requirements.
+- `metrics.md` - measured values used for theory checks.
+- `acceptance_criteria.md` - what must work for review.
+- `backlog.md` - next engineering improvements.
+- `risks.md` - known technical risks.

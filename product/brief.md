@@ -1,22 +1,23 @@
-# Product brief
+# Product Brief
 
-## Проблема
+Track 3 requires a connected software and mechanical concept for classifying
+goods before the main sorter and physically routing them to the correct flow.
 
-Сортировочный центр получает смешанный поток товаров: разные размеры, вес, упаковка, хрупкость и требования к направлению. Ручная сортировка плохо масштабируется, а простая конвейерная линия быстро упирается в заторы, ошибки маршрутизации и переполнение тары.
+The project answer is a ROS 2 + Gazebo simulation stand for a single detailed
+roller conveyor. The current physics stand is a 90-degree arc with dense
+motorized rollers, physical side rails and a contained exit tray. It has three
+sequential filtering stages: C for wrong dimensions, D for round-section items,
+and B for sortable items.
 
-## Цель
+It is designed to test timing and routing hypotheses:
 
-Подготовить инженерно убедительную концепцию автоматизированного сортировщика, которую можно показать как модульную систему для реального производственного контура.
+- Can the classifier finish before the item reaches the actuator?
+- What belt speed still leaves enough steering and actuation margin?
+- Can long rollers reach 45 degrees before the target item leaves the stage?
+- Do physical roller spacing, side rails and the exit tray keep items supported
+  and contained during long observation runs?
+- How dense can the item stream be before cycle time or jams become unacceptable?
+- Which supplied STL objects go to routes B, C and D under the task rules?
 
-## Пользователи
-
-- оператор сортировочного центра;
-- инженер смены;
-- команда эксплуатации;
-- команда планирования склада;
-- ML команда, отвечающая за распознавание товара.
-
-## Демонстрационный результат
-
-Команда должна показать симуляцию, где товары поступают на конвейер, получают признаки, распределяются по таре, а система реагирует на переполнение и заторы.
-
+The stand deliberately keeps the visual focus on one conveyor, while exposing
+the engineering data needed for judging correctness and feasibility.
