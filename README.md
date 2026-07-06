@@ -53,8 +53,11 @@ By default this starts Gazebo GUI inside a virtual display. Open it in the
 browser:
 
 ```powershell
-start "http://localhost:8080/vnc.html?autoconnect=true&resize=scale"
+start "http://localhost:8080/"
 ```
+
+Direct noVNC URL if the browser does not redirect:
+`http://localhost:8080/vnc.html?autoconnect=true&resize=scale`
 
 For headless physics only:
 

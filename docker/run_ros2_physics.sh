@@ -41,6 +41,22 @@ if [[ "${ROBOZON_GUI:-true}" == "true" ]]; then
   echo "[vnc] Starting x11vnc on port 5900"
   x11vnc -display "${DISPLAY}" -forever -shared -nopw -listen 0.0.0.0 -rfbport 5900 >/tmp/x11vnc.log 2>&1 &
 
+  if [[ -d /usr/share/novnc ]]; then
+    cat >/usr/share/novnc/index.html <<'HTML'
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="refresh" content="0; url=/vnc.html?autoconnect=true&resize=scale">
+    <title>Robozonhack Gazebo</title>
+  </head>
+  <body>
+    <a href="/vnc.html?autoconnect=true&resize=scale">Open Gazebo simulation</a>
+  </body>
+</html>
+HTML
+  fi
+
   echo "[vnc] Starting noVNC on http://localhost:8080"
   if [[ -x /usr/share/novnc/utils/novnc_proxy ]]; then
     /usr/share/novnc/utils/novnc_proxy --listen 0.0.0.0:6080 --vnc localhost:5900 >/tmp/novnc.log 2>&1 &
@@ -51,6 +67,7 @@ if [[ "${ROBOZON_GUI:-true}" == "true" ]]; then
   echo ""
   echo "============================================================"
   echo "Gazebo GUI:"
+  echo "  http://localhost:8080/"
   echo "  http://localhost:8080/vnc.html?autoconnect=true&resize=scale"
   echo "============================================================"
   echo ""
