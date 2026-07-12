@@ -12,6 +12,9 @@ venv/
 ros2_ws/build/
 ros2_ws/install/
 ros2_ws/log/
+ros2_ws/core
+ros2_ws/*.core
+*.core
 
 # Simulation outputs
 simulation/results/*
@@ -28,6 +31,11 @@ ml/models/artifacts/*
 !ml/datasets/interim/.gitkeep
 !ml/datasets/processed/.gitkeep
 !ml/models/artifacts/.gitkeep
+
+# CAD generated artifacts
+tz/roller_mechanism_cad/generated/
+tz/roller_mechanism_cad/__pycache__/
+tz/roller_mechanism_cad/*.reconstructed_*.py
 
 # OS / IDE
 .DS_Store
