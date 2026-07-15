@@ -1,0 +1,44 @@
+cmake_minimum_required(VERSION 3.21)
+
+project(robozon_backend LANGUAGES CXX)
+
+include(CTest)
+
+add_library(
+  backend_core
+  STATIC
+  src/router.cpp
+  src/scheduler.cpp
+)
+
+target_include_directories(
+  backend_core
+  PUBLIC
+  ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
+target_compile_features(backend_core PUBLIC cxx_std_20)
+
+if(MSVC)
+  target_compile_options(backend_core PRIVATE /W4 /permissive-)
+else()
+  target_compile_options(
+    backend_core
+    PRIVATE
+    -Wall
+    -Wextra
+    -Wpedantic
+    -Wconversion
+    -Wsign-conversion
+  )
+endif()
+
+add_executable(backend_smoke src/smoke_main.cpp)
+target_link_libraries(backend_smoke PRIVATE backend_core)
+
+if(BUILD_TESTING)
+  add_executable(backend_tests tests/test_main.cpp)
+  target_link_libraries(backend_tests PRIVATE backend_core)
+  add_test(NAME backend_tests COMMAND backend_tests)
+endif()
+
