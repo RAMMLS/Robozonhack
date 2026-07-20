@@ -42,7 +42,7 @@ struct DetectionInput {
   DimensionsMm dimensions_mm {};
   bool has_round_section {false};
   std::optional<ClassificationResult> classification_result;
-  std::optional<TargetZone> route_hint;
+  std::optional<TargetZone> predicted_route;
 };
 
 struct RoutingPolicy {
@@ -90,4 +90,3 @@ struct ScheduledCommand {
 [[nodiscard]] const char* to_string(DecisionStatus value);
 
 }  // namespace robozon::backend
-

@@ -106,10 +106,10 @@ RouteSelection select_target_zone(
     return selection;
   }
 
-  if (input.route_hint.has_value()) {
-    selection.target_zone = input.route_hint;
+  if (input.predicted_route.has_value()) {
+    selection.target_zone = input.predicted_route;
     selection.status = DecisionStatus::ok;
-    selection.reason = "route selected from CV route_hint";
+    selection.reason = "route selected from CV predicted_route";
     return selection;
   }
 
@@ -124,7 +124,7 @@ RouteSelection select_target_zone(
   if (!has_positive_dimensions(input.dimensions_mm)) {
     selection.status = DecisionStatus::missing_route_data;
     selection.reason =
-        "missing route_hint, classification_result and valid dimensions";
+        "missing predicted_route, classification_result and valid dimensions";
     return selection;
   }
 
@@ -139,4 +139,3 @@ RouteSelection select_target_zone(
 }
 
 }  // namespace robozon::backend
-

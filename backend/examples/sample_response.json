@@ -1,0 +1,15 @@
+{
+  "item_id": "sample-bottle",
+  "run_id": "smoke-001",
+  "confidence": 0.93,
+  "requested_route": "D",
+  "target_zone": "D",
+  "status": "ok",
+  "reason": "route selected from CV predicted_route",
+  "observed_at_s": 12.0,
+  "decision_ready_time_s": 12.18,
+  "stage_position_m": 1.7,
+  "predicted_arrival_time_s": 13.35,
+  "command_time_s": 13.1,
+  "slack_time_s": 0.92
+}

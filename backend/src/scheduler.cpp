@@ -1,7 +1,5 @@
 #include "backend/scheduler.hpp"
 
-#include <algorithm>
-
 namespace robozon::backend {
 
 double stage_position_for_zone(TargetZone zone, const StageLayout& layout) {
@@ -72,4 +70,3 @@ ScheduledCommand schedule_command(
 }
 
 }  // namespace robozon::backend
-

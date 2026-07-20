@@ -6,11 +6,5 @@
   "belt_speed_mps": 1.0,
   "inference_latency_s": 0.18,
   "confidence": 0.94,
-  "dimensions_mm": {
-    "x": 80.0,
-    "y": 80.0,
-    "z": 220.0
-  },
-  "has_round_section": true,
-  "classification_result": "repack_required"
+  "route": "D"
 }

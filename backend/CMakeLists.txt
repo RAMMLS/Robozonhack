@@ -7,6 +7,11 @@ include(CTest)
 add_library(
   backend_core
   STATIC
+  src/backend_response.cpp
+  src/http_adapter.cpp
+  src/input_adapter.cpp
+  src/json_codec.cpp
+  src/pipeline.cpp
   src/router.cpp
   src/scheduler.cpp
 )
@@ -36,9 +41,13 @@ endif()
 add_executable(backend_smoke src/smoke_main.cpp)
 target_link_libraries(backend_smoke PRIVATE backend_core)
 
+if(UNIX AND NOT WIN32)
+  add_executable(backend_http_server src/http_main.cpp)
+  target_link_libraries(backend_http_server PRIVATE backend_core)
+endif()
+
 if(BUILD_TESTING)
   add_executable(backend_tests tests/test_main.cpp)
   target_link_libraries(backend_tests PRIVATE backend_core)
   add_test(NAME backend_tests COMMAND backend_tests)
 endif()
-
