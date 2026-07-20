@@ -1,0 +1,68 @@
+Код,Наименование,Кол.,Материал,Процесс,Сборка,Ориентация,Поддержки,STEP,STL,Примечание
+RH3D-PRT-001,main_transfer_bridge,7,PETG,FDM,ASM-000/090,плашмя,нет,generated_revB/step/parts/RH3D-PRT-001_main_transfer_bridge_revB.step,generated_revB/stl/parts/RH3D-PRT-001_main_transfer_bridge_revB.stl,зазор 0.3 мм к каждой соседней секции
+RH3D-PRT-002,gearmotor_drive_bracket,5,PETG,FDM,ASM-010/020/030/080/090,основанием вниз,локально,generated_revB/step/parts/RH3D-PRT-002_gearmotor_drive_bracket_revB.step,generated_revB/stl/parts/RH3D-PRT-002_gearmotor_drive_bracket_revB.stl,"крепеж M3, опора на общую плиту"
+RH3D-PRT-003,conveyor_drum_10x69,8,PETG,FDM,ASM-010/020/030/080,ось вертикально,обод,generated_revB/step/parts/RH3D-PRT-003_conveyor_drum_10x69_revB.step,generated_revB/stl/parts/RH3D-PRT-003_conveyor_drum_10x69_revB.stl,"Ø4 вал, 0.2 мм осевой зазор"
+RH3D-PRT-004,drive_transmission_guard,4,PETG,FDM,ASM-010/020/030/080,на боку,локально,generated_revB/step/parts/RH3D-PRT-004_drive_transmission_guard_revB.step,generated_revB/stl/parts/RH3D-PRT-004_drive_transmission_guard_revB.stl,защитный кожух вертикальной ременной передачи
+RH3D-PRT-011,frame_input_180,1,PETG,FDM,ASM-010,на боку,локально,generated_revB/step/parts/RH3D-PRT-011_frame_input_180_revB.step,generated_revB/stl/parts/RH3D-PRT-011_frame_input_180_revB.stl,"4 периметра, 30% gyroid"
+RH3D-PRT-012,deck_input_180,1,PETG,FDM,ASM-010,плашмя,нет,generated_revB/step/parts/RH3D-PRT-012_deck_input_180_revB.step,generated_revB/stl/parts/RH3D-PRT-012_deck_input_180_revB.stl,канал 65 мм
+RH3D-PRT-013,input_nose,1,PETG,FDM,ASM-010,плашмя,нет,generated_revB/step/parts/RH3D-PRT-013_input_nose_revB.step,generated_revB/stl/parts/RH3D-PRT-013_input_nose_revB.stl,переход без ступени
+RH3D-PRT-021,frame_cv_140,1,PETG,FDM,ASM-020,на боку,локально,generated_revB/step/parts/RH3D-PRT-021_frame_cv_140_revB.step,generated_revB/stl/parts/RH3D-PRT-021_frame_cv_140_revB.stl,модульные M3 стыки
+RH3D-PRT-022,deck_cv_140,1,PETG,FDM,ASM-020,плашмя,нет,generated_revB/step/parts/RH3D-PRT-022_deck_cv_140_revB.step,generated_revB/stl/parts/RH3D-PRT-022_deck_cv_140_revB.stl,непрерывная опора
+RH3D-PRT-023,cv_arch,2,PETG,FDM,ASM-020,на боку,нет,generated_revB/step/parts/RH3D-PRT-023_cv_arch_revB.step,generated_revB/stl/parts/RH3D-PRT-023_cv_arch_revB.stl,крепление M3
+RH3D-PRT-024,cv_top_bridge,1,PETG,FDM,ASM-020,плашмя,нет,generated_revB/step/parts/RH3D-PRT-024_cv_top_bridge_revB.step,generated_revB/stl/parts/RH3D-PRT-024_cv_top_bridge_revB.stl,база камер
+RH3D-PRT-025,camera_pod,2,PLA,FDM,ASM-020,задней стенкой вниз,нет,generated_revB/step/parts/RH3D-PRT-025_camera_pod_revB.step,generated_revB/stl/parts/RH3D-PRT-025_camera_pod_revB.stl,условная камера Ø8.2
+RH3D-PRT-031,frame_buffer_140,1,PETG,FDM,ASM-030,на боку,локально,generated_revB/step/parts/RH3D-PRT-031_frame_buffer_140_revB.step,generated_revB/stl/parts/RH3D-PRT-031_frame_buffer_140_revB.stl,буфер 140 мм
+RH3D-PRT-032,deck_buffer_140,1,PETG,FDM,ASM-030,плашмя,нет,generated_revB/step/parts/RH3D-PRT-032_deck_buffer_140_revB.step,generated_revB/stl/parts/RH3D-PRT-032_deck_buffer_140_revB.stl,непрерывная опора
+RH3D-PRT-033,metering_gate,1,PETG,FDM,ASM-030,плашмя,нет,generated_revB/step/parts/RH3D-PRT-033_metering_gate_revB.step,generated_revB/stl/parts/RH3D-PRT-033_metering_gate_revB.stl,"M4 pivot, M3 link"
+RH3D-PRT-034,photo_sensor_bracket,1,PETG,FDM,ASM-030,на боку,нет,generated_revB/step/parts/RH3D-PRT-034_photo_sensor_bracket_revB.step,generated_revB/stl/parts/RH3D-PRT-034_photo_sensor_bracket_revB.stl,M3 slots
+RH3D-PRT-041,divert_frame_C,1,PETG,FDM,ASM-040,на боку,локально,generated_revB/step/parts/RH3D-PRT-041_divert_frame_C_revB.step,generated_revB/stl/parts/RH3D-PRT-041_divert_frame_C_revB.stl,активный выход +Y
+RH3D-PRT-042,steering_cassette_frame,12,PETG,FDM,ASM-040/050,роликовой стороной вверх,локально,generated_revB/step/parts/RH3D-PRT-042_steering_cassette_frame_revB.step,generated_revB/stl/parts/RH3D-PRT-042_steering_cassette_frame_revB.stl,"шесть кассет на модуль; pivot Ø8/8.4, M4 retention"
+RH3D-PRT-043,roller_body_8x54,36,PETG,FDM,ASM-040/050,ось вертикально,обод,generated_revB/step/parts/RH3D-PRT-043_roller_body_8x54_revB.step,generated_revB/stl/parts/RH3D-PRT-043_roller_body_8x54_revB.stl,bore 2.4 for Ø2 axle
+RH3D-PRT-044,crank_C,6,PETG,FDM,ASM-040,плашмя,нет,generated_revB/step/parts/RH3D-PRT-044_crank_C_revB.step,generated_revB/stl/parts/RH3D-PRT-044_crank_C_revB.stl,"keyed Ø8.4, M3 link"
+RH3D-PRT-045,synchronizing_tie_bar,2,PETG,FDM,ASM-040/050,плашмя,нет,generated_revB/step/parts/RH3D-PRT-045_synchronizing_tie_bar_revB.step,generated_revB/stl/parts/RH3D-PRT-045_synchronizing_tie_bar_revB.stl,M3 pivot holes
+RH3D-PRT-046,servo_bracket_MG996R,2,PETG,FDM,ASM-040/050,основанием вниз,локально,generated_revB/step/parts/RH3D-PRT-046_servo_bracket_MG996R_revB.step,generated_revB/stl/parts/RH3D-PRT-046_servo_bracket_MG996R_revB.stl,M3 mounting
+RH3D-PRT-047,servo_drive_link,2,PETG,FDM,ASM-040/050,плашмя,нет,generated_revB/step/parts/RH3D-PRT-047_servo_drive_link_revB.step,generated_revB/stl/parts/RH3D-PRT-047_servo_drive_link_revB.stl,"M3 shoulder joints, 0.4 мм axial play"
+RH3D-PRT-051,divert_frame_D,1,PETG,FDM,ASM-050,на боку,локально,generated_revB/step/parts/RH3D-PRT-051_divert_frame_D_revB.step,generated_revB/stl/parts/RH3D-PRT-051_divert_frame_D_revB.stl,активный выход -Y
+RH3D-PRT-054,crank_D,6,PETG,FDM,ASM-050,плашмя,нет,generated_revB/step/parts/RH3D-PRT-054_crank_D_revB.step,generated_revB/stl/parts/RH3D-PRT-054_crank_D_revB.stl,mirrored keyed crank
+RH3D-PRT-061,oversize_chute_C,1,PETG,FDM,ASM-060,дном вниз,локально,generated_revB/step/parts/RH3D-PRT-061_oversize_chute_C_revB.step,generated_revB/stl/parts/RH3D-PRT-061_oversize_chute_C_revB.stl,"12 deg, wide guarded chute"
+RH3D-PRT-062,oversize_chute_support_C,1,PETG,FDM,ASM-060,стойками вверх,локально,generated_revB/step/parts/RH3D-PRT-062_oversize_chute_support_C_revB.step,generated_revB/stl/parts/RH3D-PRT-062_oversize_chute_support_C_revB.stl,две опоры и опорная балка
+RH3D-PRT-063,oversize_secondary_bin_C,1,PETG,FDM,ASM-060,дном вниз,нет,generated_revB/step/parts/RH3D-PRT-063_oversize_secondary_bin_C_revB.step,generated_revB/stl/parts/RH3D-PRT-063_oversize_secondary_bin_C_revB.stl,"150x100x60, входной вырез под лоток"
+RH3D-PRT-071,round_item_chute_D,1,PETG,FDM,ASM-070,дном вниз,локально,generated_revB/step/parts/RH3D-PRT-071_round_item_chute_D_revB.step,generated_revB/stl/parts/RH3D-PRT-071_round_item_chute_D_revB.stl,"8 deg, high guards"
+RH3D-PRT-072,soft_liner_D,1,TPU 95A,FDM,ASM-070,плашмя,нет,generated_revB/step/parts/RH3D-PRT-072_soft_liner_D_revB.step,generated_revB/stl/parts/RH3D-PRT-072_soft_liner_D_revB.stl,мягкая направляющая
+RH3D-PRT-073,round_item_chute_support_D,1,PETG,FDM,ASM-070,стойками вверх,локально,generated_revB/step/parts/RH3D-PRT-073_round_item_chute_support_D_revB.step,generated_revB/stl/parts/RH3D-PRT-073_round_item_chute_support_D_revB.stl,две опоры и опорная балка
+RH3D-PRT-074,round_item_repack_bin_D,1,PETG,FDM,ASM-070,дном вниз,нет,generated_revB/step/parts/RH3D-PRT-074_round_item_repack_bin_D_revB.step,generated_revB/stl/parts/RH3D-PRT-074_round_item_repack_bin_D_revB.stl,"120x100x60, вторичная тара"
+RH3D-PRT-075,round_item_TPU_cradle,1,TPU 95A,FDM,ASM-070,плашмя,нет,generated_revB/step/parts/RH3D-PRT-075_round_item_TPU_cradle_revB.step,generated_revB/stl/parts/RH3D-PRT-075_round_item_TPU_cradle_revB.stl,мягкая колыбель внутри тары D
+RH3D-PRT-081,frame_B_200,1,PETG,FDM,ASM-080,на боку,локально,generated_revB/step/parts/RH3D-PRT-081_frame_B_200_revB.step,generated_revB/stl/parts/RH3D-PRT-081_frame_B_200_revB.stl,M3 module joints
+RH3D-PRT-082,centering_deck,1,PETG,FDM,ASM-080,плашмя,нет,generated_revB/step/parts/RH3D-PRT-082_centering_deck_revB.step,generated_revB/stl/parts/RH3D-PRT-082_centering_deck_revB.stl,65 to 40 mm funnel
+RH3D-PRT-091,sorter_frame_segment_180,2,PETG,FDM,ASM-090,на боку,локально,generated_revB/step/parts/RH3D-PRT-091_sorter_frame_segment_180_revB.step,generated_revB/stl/parts/RH3D-PRT-091_sorter_frame_segment_180_revB.stl,два опорных сегмента
+RH3D-PRT-092,sorter_deck_segment_180,2,PETG,FDM,ASM-090,плашмя,нет,generated_revB/step/parts/RH3D-PRT-092_sorter_deck_segment_180_revB.step,generated_revB/stl/parts/RH3D-PRT-092_sorter_deck_segment_180_revB.stl,окна под reversible cells
+RH3D-PRT-093,sorter_reversible_cell_carrier,4,PETG,FDM,ASM-090,плашмя,локально,generated_revB/step/parts/RH3D-PRT-093_sorter_reversible_cell_carrier_revB.step,generated_revB/stl/parts/RH3D-PRT-093_sorter_reversible_cell_carrier_revB.stl,одна ячейка обслуживает левый/правый сектор
+RH3D-PRT-094,sorter_sector_chute,8,PETG,FDM,ASM-090,дном вниз,локально,generated_revB/step/parts/RH3D-PRT-094_sorter_sector_chute_revB.step,generated_revB/stl/parts/RH3D-PRT-094_sorter_sector_chute_revB.stl,"8 физических секторов, каждый представляет 50 направлений"
+RH3D-PRT-095,sorter_sector_chute_support,8,PETG,FDM,ASM-090,стойками вверх,локально,generated_revB/step/parts/RH3D-PRT-095_sorter_sector_chute_support_revB.step,generated_revB/stl/parts/RH3D-PRT-095_sorter_sector_chute_support_revB.stl,опора каждого выходного лотка
+RH3D-PRT-096,sorter_sector_bin,8,PETG,FDM,ASM-090,дном вниз,нет,generated_revB/step/parts/RH3D-PRT-096_sorter_sector_bin_revB.step,generated_revB/stl/parts/RH3D-PRT-096_sorter_sector_bin_revB.stl,"74x76x70, вторичная тара"
+RH3D-PRT-097,sorter_cell_roller_8x38,12,PETG,FDM,ASM-090,ось вертикально,обод,generated_revB/step/parts/RH3D-PRT-097_sorter_cell_roller_8x38_revB.step,generated_revB/stl/parts/RH3D-PRT-097_sorter_cell_roller_8x38_revB.stl,"Ø2 ось, угол установки 35 градусов"
+RH3D-PRT-098,sorter_manual_reject_chute,1,PETG,FDM,ASM-090,дном вниз,локально,generated_revB/step/parts/RH3D-PRT-098_sorter_manual_reject_chute_revB.step,generated_revB/stl/parts/RH3D-PRT-098_sorter_manual_reject_chute_revB.stl,прямой выход в ручную проверку
+RH3D-PRT-099,sorter_manual_reject_bin,1,PETG,FDM,ASM-090,дном вниз,нет,generated_revB/step/parts/RH3D-PRT-099_sorter_manual_reject_bin_revB.step,generated_revB/stl/parts/RH3D-PRT-099_sorter_manual_reject_bin_revB.stl,"60x76x70, конечная вторичная тара"
+RH3D-PRT-101,fence_post,3,PETG,FDM,ASM-100,вертикально,обод,generated_revB/step/parts/RH3D-PRT-101_fence_post_revB.step,generated_revB/stl/parts/RH3D-PRT-101_fence_post_revB.stl,M4 mounting to baseboard
+RH3D-PRT-102,fence_panel_190,2,PETG,FDM,ASM-100,плашмя,нет,generated_revB/step/parts/RH3D-PRT-102_fence_panel_190_revB.step,generated_revB/stl/parts/RH3D-PRT-102_fence_panel_190_revB.stl,guard panel
+RH3D-PRT-103,control_box,1,PETG,FDM,ASM-100,дном вниз,нет,generated_revB/step/parts/RH3D-PRT-103_control_box_revB.step,generated_revB/stl/parts/RH3D-PRT-103_control_box_revB.stl,80x52x70 enclosure
+RH3D-PRT-104,control_lid,1,PLA,FDM,ASM-100,плашмя,нет,generated_revB/step/parts/RH3D-PRT-104_control_lid_revB.step,generated_revB/stl/parts/RH3D-PRT-104_control_lid_revB.stl,M3 retained lid
+RH3D-PRT-105,emergency_stop_pedestal,1,PETG,FDM,ASM-100,основанием вниз,локально,generated_revB/step/parts/RH3D-PRT-105_emergency_stop_pedestal_revB.step,generated_revB/stl/parts/RH3D-PRT-105_emergency_stop_pedestal_revB.stl,"M4 base, Ø22 emergency-stop envelope"
+BUY-001,Винт M3x12 ISO 4762,120,покупное,покупное,все модули,,,,,"стыки, тяги, кронштейны; STEP-каталог step.parts"
+BUY-002,Гайка M3 nyloc DIN 985,44,покупное,покупное,ASM-030/040/050/090,,,,,не затягивать кинематические шарниры
+BUY-003,Шайба M3 DIN 125,88,покупное,покупное,ASM-030/040/050/090,,,,,осевой зазор 0.4 мм
+BUY-004,"Винт M4x25, частичная резьба",12,покупное,покупное,ASM-040/050,,,,,вертикальные оси шести кассет на модуль
+BUY-005,Гайка M4 nyloc DIN 985,28,покупное,покупное,ASM-040/050/100,,,,,фиксация без зажима
+BUY-006,Шайба M4 DIN 125,52,покупное,покупное,ASM-040/050/100,,,,,опора и регулировка
+BUY-007,Стальной пруток Ø2 мм,1,покупное,покупное,ASM-040/050/090,,,,,36 осей по 60 мм и 12 по 42 мм; купить не менее 3.0 м
+BUY-008,Серво MG996R 6 В,2,покупное,покупное,ASM-040/050,,,,,точного STEP в step.parts нет; перед печатью проверить уши и высоту вала по фактическому серво
+BUY-009,Фотодатчик щелевой/ИК,3,покупное,покупное,ASM-030/040/050,,,,,вход буфера и активных зон
+BUY-010,Пружина растяжения 20-30 мм,1,покупное,покупное,ASM-040,,,,,fail-safe return to C
+BUY-011,Термовставка M3 OD 4.6 мм,48,покупное,покупное,все модули,,,,,"pilot Ø4.2, подтвердить купоном"
+BUY-012,"Кабель, JST, контроллер ESP32/Arduino",1,покупное,покупное,ASM-100,,,,,демонстрационное управление
+BUY-013,Мотор-редуктор 6-12 В с валом Ø6,5,покупное,покупное,ASM-010/020/030/080/090,,,,,4 транспортных привода и 1 привод сортировочных ячеек
+BUY-014,Плоский PU/резиновый ремень шириной 65 мм,4,покупное,покупное,ASM-010/020/030/080,,,,,длины уточнить после натяжителя: 355/275/275/395 мм ориентировочно
+BUY-015,Зубчатый ремень/О-ring вертикальной передачи,4,покупное,покупное,ASM-010/020/030/080,,,,,подобрать после выбора шкивов
+BUY-016,Вал Ø4 мм,1,покупное,покупное,ASM-010/020/030/080,,,,,8 барабанов по 80 мм; купить 0.7 м
+BUY-017,MDF/фанера 520x650x12 мм,3,покупное,покупное,ASM-005,,,,,"общая опорная плита 1560x650 мм, стянуть снизу планками"
+BUY-018,Кнопка аварийного останова Ø22 мм,1,покупное,покупное,ASM-100,,,,,панельный монтаж на стойку

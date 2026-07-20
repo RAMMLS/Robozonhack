@@ -1,0 +1,28 @@
+{
+  "features": [
+    {
+      "name": "roller_axle_bores",
+      "type": "cylinder",
+      "diameter_mm": 2.4,
+      "count": 3,
+      "axis": "+y",
+      "diameter_tolerance_mm": 0.01
+    },
+    {
+      "name": "pivot_M4_clearance_bore",
+      "type": "cylinder",
+      "diameter_mm": 4.4,
+      "count": 1,
+      "axis": "+z",
+      "diameter_tolerance_mm": 0.01
+    },
+    {
+      "name": "cassette_pivot_post",
+      "type": "cylinder",
+      "diameter_mm": 8.0,
+      "count": 1,
+      "axis": "+z",
+      "diameter_tolerance_mm": 0.01
+    }
+  ]
+}

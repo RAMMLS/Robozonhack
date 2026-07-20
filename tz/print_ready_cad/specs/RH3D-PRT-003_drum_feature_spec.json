@@ -1,0 +1,20 @@
+{
+  "features": [
+    {
+      "name": "drum_outer_diameter",
+      "type": "cylinder",
+      "diameter_mm": 10.0,
+      "count": 1,
+      "axis": "+y",
+      "diameter_tolerance_mm": 0.01
+    },
+    {
+      "name": "steel_shaft_clearance_bore",
+      "type": "cylinder",
+      "diameter_mm": 4.2,
+      "count": 1,
+      "axis": "+y",
+      "diameter_tolerance_mm": 0.01
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "features": [
+    {
+      "name": "module_joint_M3_clearance",
+      "type": "cylinder",
+      "diameter_mm": 3.4,
+      "count": 2,
+      "axis": "+x",
+      "diameter_tolerance_mm": 0.01
+    },
+    {
+      "name": "foundation_M4_clearance",
+      "type": "cylinder",
+      "diameter_mm": 4.4,
+      "count": 4,
+      "axis": "+z",
+      "diameter_tolerance_mm": 0.01
+    },
+    {
+      "name": "bearing_624ZZ_seat",
+      "type": "cylinder",
+      "diameter_mm": 13.4,
+      "count": 2,
+      "axis": "+y",
+      "diameter_tolerance_mm": 0.01
+    }
+  ]
+}
