@@ -1,0 +1,225 @@
+schema: agentcad-feature-spec/v1
+project: RH3D
+revision: D
+units: mm
+scale: 0.1
+
+parameters:
+  belt_clear_width: 65.0
+  outer_frame_width: 94.0
+  branch_outer_width: 106.0
+  transport_surface_z: 82.0
+  product_demo_envelope: 50.0
+  motion_clearance: 0.4
+  printer_volume: [220.0, 220.0, 220.0]
+  divert_roller:
+    diameter: 8.0
+    face: 64.0
+    axle: 2.0
+    bore: 2.4
+  fasteners:
+    M3_clearance: 3.4
+    M4_clearance: 4.4
+    M3_heatset: {outer: 4.6, pilot: 4.2}
+    M4_heatset: {outer: 5.6, pilot: 5.2}
+  bearings:
+    624ZZ:
+      dimensions: [4.0, 13.0, 5.0]
+      seat: 13.4
+    625ZZ:
+      dimensions: [5.0, 16.0, 5.0]
+      seat: 16.4
+
+assemblies:
+  RH3D-ASM-020:
+    name: six_side_cv_tunnel
+    components:
+      - supported_conveyor_frame
+      - powered_belt_half_1
+      - powered_belt_half_2
+      - bottom_optical_window
+      - bottom_camera_cradle
+      - camera_module_3_wide_x6
+      - adjustable_camera_carrier_x6
+      - diffuse_LED_panel_x3
+      - supported_struts
+    compute:
+      nodes: 3
+      board: Raspberry_Pi_5
+      cameras_per_node: 2
+      synchronization: shared_gpio_request_ptp_frame_timestamp_and_encoder_position
+      sensor_limit: camera_module_3_is_rolling_shutter_not_hardware_global_trigger
+    optical_sides: [top, bottom, left, right, front_oblique, rear_oblique]
+
+  RH3D-ASM-040:
+    name: divert_C
+    joints:
+      - id: cassette_yaw_x6
+        type: synchronized_revolute
+        axis: Z
+        range_deg: [-18.0, 18.0]
+      - id: tie_bar
+        type: planar_linkage
+        hardware: M3
+    components:
+      - cassette_frame_x6
+      - roller_8x64_x18
+      - M4_pivots_x6
+      - MG996R
+      - powered_nosebar_transfer
+
+  RH3D-ASM-050:
+    name: divert_D
+    joints:
+      - id: cassette_yaw_x6
+        type: synchronized_revolute
+        axis: Z
+        range_deg: [-14.0, 14.0]
+      - id: tie_bar
+        type: planar_linkage
+        hardware: M3
+    components:
+      - cassette_frame_x6
+      - roller_8x64_x18
+      - M4_pivots_x6
+      - MG996R
+      - powered_nosebar_transfer
+
+  RH3D-ASM-065:
+    name: active_centering_C
+    joint:
+      type: symmetric_prismatic
+      axis: Y
+      free_gap_mm: [56.0, 72.0]
+    drive:
+      motor: NEMA17_L28
+      screw: opposed_T8x2
+      pulley: GT2_16T_bore5
+    components:
+      - carriage_x2
+      - TPU_wheel_x4
+      - guide_rod_D5_x2
+      - bearing_625ZZ_x2
+      - supported_NEMA_mount
+
+  RH3D-ASM-066:
+    name: C_oversize_strap_stabilizer
+    joints:
+      - id: band_guide_left
+        type: revolute
+        axis: X
+        range_deg: [0.0, 105.0]
+      - id: band_guide_right
+        type: mirrored_revolute
+        axis: X
+        range_deg: [0.0, -105.0]
+    components:
+      - supported_servo_stand_x2
+      - MG996R_x2
+      - band_guide_arm_x2
+      - supported_supply_spool
+      - bearing_625ZZ
+      - tension_seal_cut_head_envelope
+      - exit_photoeye
+
+  RH3D-ASM-075:
+    name: active_centering_D
+    joint:
+      type: symmetric_prismatic
+      axis: Y
+      free_gap_mm: [38.0, 72.0]
+    drive:
+      motor: NEMA17_L28
+      screw: opposed_T8x2
+      pulley: GT2_16T_bore5
+
+  RH3D-ASM-076:
+    name: D_carton_stabilizer
+    joints:
+      - id: fold_left
+        type: revolute
+        axis: X
+        range_deg: [0.0, 105.0]
+        working_deg: 78.0
+      - id: fold_right
+        type: mirrored_revolute
+        axis: X
+        range_deg: [0.0, -105.0]
+        working_deg: -78.0
+      - id: hold_down
+        type: spring_revolute
+        axis: Y
+    components:
+      - supported_carton_blank_magazine
+      - fold_paddle_x2
+      - MG996R_x2
+      - tape_spool_x2
+      - bearing_625ZZ_x2
+      - top_pressure_roller
+      - exit_photoeye
+
+  RH3D-ASM-110:
+    name: C_oversize_terminal
+    flow: C_only
+    components:
+      - powered_right_angle_transfer
+      - ZPA_zone_1
+      - ZPA_zone_2
+      - manual_pick_terminal
+
+  RH3D-ASM-120:
+    name: D_return_merge
+    flow: stabilized_D_to_B_before_Track2
+    components:
+      - powered_right_angle_transfer_east
+      - east_ZPA
+      - powered_right_angle_transfer_north
+      - north_ZPA_x4
+      - powered_45deg_permission_merge
+    merge_endpoint:
+      target: B_centerline_before_external_Track2
+      lateral_error_max: 2.0
+
+  RH3D-ASM-106:
+    name: distributed_DC_motor_driver_pods
+    quantity: 7
+    per_pod:
+      zone_node: Arduino_Nano_or_ATmega328P
+      motor_drivers: TB6612FNG_dual_x2
+      channels: 4
+      bus: isolated_RS485
+      protection: local_fuse_and_12V_to_5V_buck
+    total_motor_channels: 28
+
+power_architecture:
+  sensor_and_LED_bus: 24V_fused
+  DC_motor_bus: 12V_fused_per_driver_pod
+  servo_bus: 6V_high_current_BEC_separately_fused
+  Raspberry_Pi_5: three_independent_24V_to_5p1V_DC_DC_channels
+  Arduino_logic: separate_protected_5V_branch
+  grounding: single_star_point_after_branch_fuses
+
+route_invariants:
+  - no_C_product_enters_external_Track2
+  - C_reaches_manual_terminal_only_after_strap_stabilizer
+  - D_merges_only_after_carton_stabilizer
+  - one_product_per_ZPA_zone
+  - downstream_zone_must_be_free_before_release
+  - external_Track2_geometry_is_not_modified
+  - no_single_common_output_after_400_direction_sorter
+
+exports:
+  primary: STEP
+  master_full_detail:
+    path: generated_revD/step/assemblies/RH3D-ASM-000_MASTER_FULL_DETAIL_revD.step
+    geometry: exact_no_LOD_substitutes
+    configuration: canonical_working_state
+    alternative_motion_states: separate_STEP_files
+  secondary: [STL, SVG]
+  state_sets:
+    divert_C: [neutral, active]
+    divert_D: [neutral, active]
+    centering_C: [open, working, service]
+    repack_C: [open, tensioned, service]
+    centering_D: [open, working, service]
+    repack_D: [open, folded, service]

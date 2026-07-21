@@ -1,0 +1,282 @@
+{
+  "revision": "D",
+  "units": {
+    "linear": "mm",
+    "angular": "deg"
+  },
+  "coordinate_system": {
+    "X": "main flow toward external Robozon Track 2",
+    "Y": "left/right across main flow; C is +Y, D is -Y",
+    "Z": "up; conveyor surface Z=82"
+  },
+  "route_graph": {
+    "B": [
+      "A_input",
+      "six_side_CV",
+      "ZPA_buffer",
+      "divert_C_neutral",
+      "divert_D_neutral",
+      "B_center",
+      "external_Track2_infeed"
+    ],
+    "C": [
+      "divert_C_active",
+      "powered_nosebar_transfer_C",
+      "C_takeaway",
+      "C_active_centering",
+      "C_oversize_inspection",
+      "C_outfeed",
+      "powered_corner_C",
+      "C_ZPA_1",
+      "C_ZPA_2_manual_pick"
+    ],
+    "D": [
+      "divert_D_active",
+      "powered_nosebar_transfer_D",
+      "D_takeaway",
+      "D_active_centering",
+      "D_carton_stabilizer",
+      "D_outfeed",
+      "powered_corner_D_east",
+      "D_ZPA_east",
+      "powered_corner_D_north",
+      "D_ZPA_north_1_to_4",
+      "D_gap_controlled_45deg_merge",
+      "B_center",
+      "external_Track2_infeed"
+    ]
+  },
+  "joints": [
+    {
+      "id": "J-C-DIVERT-YAW",
+      "assembly": "RH3D-ASM-040",
+      "type": "revolute_synchronized",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "count": 6,
+      "range": [
+        -18.0,
+        18.0
+      ],
+      "working": 18.0,
+      "hardware": "M4x25 + washer + M4 nyloc; do not clamp pivot"
+    },
+    {
+      "id": "J-D-DIVERT-YAW",
+      "assembly": "RH3D-ASM-050",
+      "type": "revolute_synchronized",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "count": 6,
+      "range": [
+        -14.0,
+        14.0
+      ],
+      "working": -14.0,
+      "hardware": "M4x25 + washer + M4 nyloc; do not clamp pivot"
+    },
+    {
+      "id": "J-C-CENTER",
+      "assembly": "RH3D-ASM-065",
+      "type": "symmetric_prismatic",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "free_gap_range": [
+        56.0,
+        72.0
+      ],
+      "working": 56.0,
+      "drive": "NEMA17 + opposed T8x2 + GT2 16T"
+    },
+    {
+      "id": "J-D-CENTER",
+      "assembly": "RH3D-ASM-075",
+      "type": "symmetric_prismatic",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "free_gap_range": [
+        38.0,
+        72.0
+      ],
+      "working": 38.0,
+      "drive": "NEMA17 + opposed T8x2 + GT2 16T"
+    },
+    {
+      "id": "J-C-BAND-GUIDES",
+      "assembly": "RH3D-ASM-066",
+      "type": "revolute_mirrored",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "count": 2,
+      "range": [
+        0,
+        105
+      ],
+      "working": 70,
+      "drive": "2x MG996R + M4x25 pivots"
+    },
+    {
+      "id": "J-D-FOLD-L",
+      "assembly": "RH3D-ASM-076",
+      "type": "revolute",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "range": [
+        0,
+        105
+      ],
+      "working": 78,
+      "drive": "MG996R + M4 pivot shaft"
+    },
+    {
+      "id": "J-D-FOLD-R",
+      "assembly": "RH3D-ASM-076",
+      "type": "revolute_mirrored",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "range": [
+        0,
+        -105
+      ],
+      "working": -78,
+      "drive": "MG996R + M4 pivot shaft"
+    },
+    {
+      "id": "J-C-CORNER-LIFT",
+      "assembly": "RH3D-ASM-110",
+      "type": "prismatic",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "range": [
+        0,
+        2.5
+      ],
+      "working": 2.5,
+      "drive": "MG996R eccentric shaft"
+    },
+    {
+      "id": "J-D-CORNER-LIFT-1-2",
+      "assembly": "RH3D-ASM-120",
+      "type": "prismatic_synchronized",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "count": 2,
+      "range": [
+        0,
+        2.5
+      ],
+      "working": 2.5,
+      "drive": "MG996R eccentric shaft"
+    }
+  ],
+  "powered_belts": {
+    "count_zoned_straight": 25,
+    "count_right_angle_pop_up": 3,
+    "nominal_surface_z": 82.0,
+    "branch_entry_width": 65.0,
+    "D_return_north_zone_length": 152.5,
+    "branch_total_before_terminal_corner": 722.0
+  },
+  "controller_partition": {
+    "Raspberry_Pi_5_x3": [
+      "two CSI cameras per node; six cameras total",
+      "shared GPIO capture request + PTP frame timestamps + encoder position",
+      "Camera Module 3 rolling-shutter skew must be calibrated or rejected",
+      "barcode/OCR/CV",
+      "dimension and category result",
+      "result timestamp and tracking id"
+    ],
+    "Arduino_Mega_2560": [
+      "photoeyes and encoder",
+      "motor PWM/enable",
+      "servo and NEMA motion",
+      "ZPA occupancy state machine",
+      "Track2 ready/jam dry-contact",
+      "emergency-stop monitored enable"
+    ],
+    "RS485_zone_nodes_x7": [
+      "Arduino Nano/ATmega328P + isolated RS485",
+      "two TB6612FNG dual H-bridges per pod",
+      "four independent DC motors per pod; 28 channels total",
+      "local fuse and 12 V to 5 V buck",
+      "fail-safe stop on heartbeat timeout"
+    ]
+  },
+  "suggested_io": {
+    "DI": {
+      "2": "scanner entry photoeye interrupt",
+      "3": "main encoder interrupt",
+      "18": "Track2 READY",
+      "19": "Track2 JAM/FAULT",
+      "20": "E-stop feedback",
+      "22-37": "zone photoeyes",
+      "38-41": "centering endstops"
+    },
+    "DO_PWM": {
+      "4-13": "bench/service override only",
+      "PCA9685_x2": "18 servos via isolated 6 V supply"
+    },
+    "communications": {
+      "Serial1": "Pi 5 framed messages with CRC and parcel id",
+      "Serial2": "isolated RS485 bus to seven four-motor zone pods",
+      "I2C": "optional current/temperature monitors only"
+    }
+  },
+  "state_exports": {
+    "centering_C": [
+      "open",
+      "working",
+      "service"
+    ],
+    "repack_C": [
+      "open",
+      "tensioned",
+      "service"
+    ],
+    "centering_D": [
+      "open",
+      "working",
+      "service"
+    ],
+    "repack_D": [
+      "open",
+      "folded",
+      "service"
+    ],
+    "divert_C": [
+      "neutral",
+      "active"
+    ],
+    "divert_D": [
+      "neutral",
+      "active"
+    ]
+  }
+}

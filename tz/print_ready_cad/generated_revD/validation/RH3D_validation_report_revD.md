@@ -1,0 +1,762 @@
+# RH3D print-ready validation revD
+
+## Fixed architecture
+
+- Product/CV envelope: 500 mm full scale, 50.0 mm at 1:10.
+- Transport belt: 650 mm full scale, 65.0 mm at 1:10.
+- Outer frame: 940 mm full scale, 94.0 mm at 1:10.
+- Customer minimum: 10 x 10 x 2 mm.
+  The unsupported revB override 10 x 10 x 10 mm is removed.
+- Circle coefficient: configurable; revD default 0.8. Customer PDF page 7 is internally
+  inconsistent: prose says 0.7 while the formula and examples say 0.8. Default 0.8 matches the diagram and
+  current CV specification; customer confirmation remains mandatory.
+- Kinematics: six yaw cassettes per divert module, synchronized by one tie bar.
+- Divert roller face: 64.0 mm versus 65.0 mm belt;
+  0.5 mm uncovered margin per side.
+- C active yaw: 18.0 deg; D active yaw: 14.0 deg.
+- Nominal diametral moving clearance: 0.4 mm.
+- Branch C direction: +Y; branch D direction: -Y. Each branch starts with a fifth, independently
+  driven 65 mm nosebar belt; there are no passive red/purple transfer plates at the divert exit.
+- C is centered, strap-stabilized and terminates in two independent powered ZPA
+  zones for oversize/manual pick; it is not falsely reclassified as Track-2-compatible.
+- D passes through active symmetric centering and the carton stabilizer, then returns through
+  six powered ZPA zones and a 45-degree gap-controlled merge before Track 2.
+- Six-side scanner: 6 Camera Module 3 Wide positions, two independently
+  driven belt halves and a 24.0 mm bottom optical window.
+- Compute partition: three synchronized Raspberry Pi 5 nodes (two CSI cameras each) for CV;
+  Arduino Mega 2560 for supervision and seven RS485 zone pods for 28 DC motors.
+- Main sorter after point B is an external Track-2 interface. No fabricated 8-bin or 8-sector topology
+  is included.
+- MASTER_FULL_DETAIL is the exact canonical working-state assembly. It contains no LOD substitutes;
+  mutually exclusive C/D active and service poses remain separate STEP files for animation instead of
+  being stacked into geometrically impossible duplicate bodies.
+
+## Timing
+
+- CV + controller + actuator latency: 0.35 s.
+- Travel at 1.0 m/s: 350 mm.
+- Full-scale decision buffer: 700 mm.
+- Remaining distance margin: 350 mm.
+
+## Automated checks
+
+- RH3D-PRT-001: bbox=4.20x65.00x2.40 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-002: bbox=34.00x22.00x30.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-003: bbox=10.00x69.00x10.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-004: bbox=40.53x10.00x70.40 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-005: bbox=40.53x10.00x70.40 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-005B: bbox=40.53x10.00x70.40 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-006: bbox=40.53x10.00x70.40 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-007: bbox=40.53x10.00x70.40 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X01-Y01: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X01-Y02: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X01-Y03: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X01-Y04: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X01-Y05: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X01-Y06: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X01-Y07: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X01-Y08: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X02-Y01: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X02-Y02: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X02-Y03: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X02-Y04: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X02-Y05: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X02-Y06: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X02-Y07: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X02-Y08: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X03-Y01: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X03-Y02: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X03-Y03: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X03-Y04: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X03-Y05: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X03-Y06: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X03-Y07: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X03-Y08: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X04-Y01: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X04-Y02: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X04-Y03: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X04-Y04: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X04-Y05: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X04-Y06: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X04-Y07: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X04-Y08: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X05-Y01: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X05-Y02: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X05-Y03: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X05-Y04: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X05-Y05: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X05-Y06: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X05-Y07: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X05-Y08: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X06-Y01: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X06-Y02: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X06-Y03: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X06-Y04: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X06-Y05: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X06-Y06: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X06-Y07: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X06-Y08: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X07-Y01: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X07-Y02: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X07-Y03: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X07-Y04: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X07-Y05: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X07-Y06: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X07-Y07: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X07-Y08: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X08-Y01: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X08-Y02: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X08-Y03: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X08-Y04: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X08-Y05: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X08-Y06: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X08-Y07: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-008-X08-Y08: bbox=200.00x200.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-009: bbox=32.00x12.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-011: bbox=182.00x96.00x86.40 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-012: bbox=166.00x71.00x15.20 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-013: bbox=17.61x65.00x3.91 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-021: bbox=192.00x96.00x86.40 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-022: bbox=69.00x68.00x19.80 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-023: bbox=166.00x142.00x195.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-024: bbox=34.00x18.00x38.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-025: bbox=50.00x4.80x32.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-026: bbox=42.00x85.00x8.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-027: bbox=32.00x87.00x33.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-031: bbox=142.00x96.00x86.40 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-032: bbox=126.00x71.00x15.20 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-033: bbox=74.00x9.00x4.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-034: bbox=18.00x18.00x32.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-041: bbox=210.00x96.50x95.50 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-042: bbox=24.50x72.00x33.40 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-043: bbox=8.00x64.00x8.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-044: bbox=8.00x27.00x4.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-045: bbox=178.00x8.00x3.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-046: bbox=59.00x40.00x32.50 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-047: bbox=23.60x80.00x2.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-051: bbox=210.00x96.50x95.50 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-054: bbox=8.00x27.00x4.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-061: bbox=72.00x106.00x80.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-062: bbox=182.00x108.00x86.40 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-063: bbox=162.00x108.00x86.40 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-064: bbox=172.00x108.00x86.40 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-065: bbox=142.00x108.00x86.40 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-066: bbox=166.00x68.00x19.80 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-067: bbox=146.00x68.00x19.80 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-068: bbox=156.00x63.00x19.80 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-069: bbox=126.00x63.00x19.80 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-070: bbox=108.00x119.00x175.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-071: bbox=40.53x10.00x70.40 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-072: bbox=182.00x108.00x86.40 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-073: bbox=162.00x108.00x86.40 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-074: bbox=172.00x108.00x86.40 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-075: bbox=142.00x108.00x86.40 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-076: bbox=166.00x68.00x19.80 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-077: bbox=146.00x68.00x19.80 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-078: bbox=156.00x41.00x19.80 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-079: bbox=126.00x41.00x19.80 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-081: bbox=202.00x96.00x86.40 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-082: bbox=188.00x68.00x19.80 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-083: bbox=22.00x22.00x12.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-084: bbox=108.00x113.00x175.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-085: bbox=10.00x69.00x10.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-086: bbox=10.00x69.00x10.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-087: bbox=40.53x10.00x70.40 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-088: bbox=40.53x10.00x70.40 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-089: bbox=40.53x10.00x70.40 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-090: bbox=40.53x10.00x70.40 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-091: bbox=202.00x96.00x86.40 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-092: bbox=24.00x24.00x158.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-093: bbox=12.00x180.00x12.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-094: bbox=186.00x158.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-095: bbox=182.00x6.00x54.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-096: bbox=34.00x22.00x0.80 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-097: bbox=150.00x2.40x16.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-098: bbox=150.00x2.40x16.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-099: bbox=170.00x2.40x16.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-101: bbox=22.00x22.00x76.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-102: bbox=192.00x5.00x62.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-103: bbox=80.00x52.00x70.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-104: bbox=76.00x4.00x66.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-105: bbox=34.00x30.00x104.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-106: bbox=92.00x2.40x16.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-107: bbox=112.00x2.40x16.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-108: bbox=104.00x2.40x16.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-109: bbox=96.00x2.40x16.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-110: bbox=96.00x2.40x16.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-111: bbox=96.00x2.40x16.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-112: bbox=150.00x2.40x16.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-113: bbox=180.00x2.40x16.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-114: bbox=200.00x12.00x8.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-115: bbox=4.20x65.00x2.40 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-116: bbox=4.20x60.00x2.40 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-117: bbox=4.20x65.00x2.40 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-118: bbox=4.20x38.00x2.40 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-119: bbox=108.00x16.00x40.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-120: bbox=108.00x16.00x40.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-121: bbox=24.00x12.00x22.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-122: bbox=68.00x26.00x8.50 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-123: bbox=92.00x34.00x72.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-124: bbox=38.00x8.00x43.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-125: bbox=62.00x10.00x6.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-126: bbox=94.00x94.00x78.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-127: bbox=142.00x96.00x86.40 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-128: bbox=126.00x68.00x19.80 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-129: bbox=152.00x96.00x86.40 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-130: bbox=154.50x96.00x86.40 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-131: bbox=72.00x108.00x86.40 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-132: bbox=136.00x68.00x19.80 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-133: bbox=138.50x68.00x19.80 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-134: bbox=56.00x68.00x19.80 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-135: bbox=200.00x140.00x96.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-136: bbox=196.00x136.00x4.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-137: bbox=7.00x7.00x10.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-138: bbox=40.53x10.00x70.40 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-139: bbox=40.53x10.00x70.40 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-140: bbox=40.53x10.00x70.40 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-141: bbox=22.00x92.00x88.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-142: bbox=56.00x48.00x86.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-143: bbox=58.00x47.00x118.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-144: bbox=58.00x47.00x118.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-145: bbox=58.00x47.00x118.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-146: bbox=58.00x47.00x118.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-147: bbox=8.00x9.00x64.12 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-148: bbox=8.00x21.51x40.77 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-149: bbox=11.95x19.06x35.77 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-150: bbox=6.00x15.94x73.81 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-151: bbox=112.00x70.00x3.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-152: bbox=7.00x7.00x7.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-153: bbox=7.00x7.00x21.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-154: bbox=30.00x2.40x30.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-155: bbox=40.00x22.00x38.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-156: bbox=72.00x22.00x130.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-157: bbox=84.00x76.00x28.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-158: bbox=78.00x53.00x3.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-159: bbox=18.00x54.00x13.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-160: bbox=72.00x22.00x130.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-161: bbox=42.00x22.00x132.00 mm; valid=True; solids=1; fits_220=True
+- RH3D-PRT-162: bbox=142.00x2.40x16.00 mm; valid=True; solids=1; fits_220=True
+- side=+1, angle=-18 deg: cassette pair collisions=0; minimum lateral bbox clearance=2.977 mm
+- side=+1, angle=-16 deg: cassette pair collisions=0; minimum lateral bbox clearance=3.018 mm
+- side=+1, angle=-14 deg: cassette pair collisions=0; minimum lateral bbox clearance=3.106 mm
+- side=+1, angle=-12 deg: cassette pair collisions=0; minimum lateral bbox clearance=3.240 mm
+- side=+1, angle=-10 deg: cassette pair collisions=0; minimum lateral bbox clearance=3.420 mm
+- side=+1, angle=-8 deg: cassette pair collisions=0; minimum lateral bbox clearance=3.645 mm
+- side=+1, angle=-6 deg: cassette pair collisions=0; minimum lateral bbox clearance=3.917 mm
+- side=+1, angle=-4 deg: cassette pair collisions=0; minimum lateral bbox clearance=4.233 mm
+- side=+1, angle=-2 deg: cassette pair collisions=0; minimum lateral bbox clearance=4.594 mm
+- side=+1, angle=+0 deg: cassette pair collisions=0; minimum lateral bbox clearance=5.000 mm
+- side=+1, angle=+2 deg: cassette pair collisions=0; minimum lateral bbox clearance=4.594 mm
+- side=+1, angle=+4 deg: cassette pair collisions=0; minimum lateral bbox clearance=4.233 mm
+- side=+1, angle=+6 deg: cassette pair collisions=0; minimum lateral bbox clearance=3.917 mm
+- side=+1, angle=+8 deg: cassette pair collisions=0; minimum lateral bbox clearance=3.645 mm
+- side=+1, angle=+10 deg: cassette pair collisions=0; minimum lateral bbox clearance=3.420 mm
+- side=+1, angle=+12 deg: cassette pair collisions=0; minimum lateral bbox clearance=3.240 mm
+- side=+1, angle=+14 deg: cassette pair collisions=0; minimum lateral bbox clearance=3.106 mm
+- side=+1, angle=+16 deg: cassette pair collisions=0; minimum lateral bbox clearance=3.018 mm
+- side=+1, angle=+18 deg: cassette pair collisions=0; minimum lateral bbox clearance=2.977 mm
+- side=-1, angle=-14 deg: cassette pair collisions=0; minimum lateral bbox clearance=3.106 mm
+- side=-1, angle=-12 deg: cassette pair collisions=0; minimum lateral bbox clearance=3.240 mm
+- side=-1, angle=-10 deg: cassette pair collisions=0; minimum lateral bbox clearance=3.420 mm
+- side=-1, angle=-8 deg: cassette pair collisions=0; minimum lateral bbox clearance=3.645 mm
+- side=-1, angle=-6 deg: cassette pair collisions=0; minimum lateral bbox clearance=3.917 mm
+- side=-1, angle=-4 deg: cassette pair collisions=0; minimum lateral bbox clearance=4.233 mm
+- side=-1, angle=-2 deg: cassette pair collisions=0; minimum lateral bbox clearance=4.594 mm
+- side=-1, angle=+0 deg: cassette pair collisions=0; minimum lateral bbox clearance=5.000 mm
+- side=-1, angle=+2 deg: cassette pair collisions=0; minimum lateral bbox clearance=4.594 mm
+- side=-1, angle=+4 deg: cassette pair collisions=0; minimum lateral bbox clearance=4.233 mm
+- side=-1, angle=+6 deg: cassette pair collisions=0; minimum lateral bbox clearance=3.917 mm
+- side=-1, angle=+8 deg: cassette pair collisions=0; minimum lateral bbox clearance=3.645 mm
+- side=-1, angle=+10 deg: cassette pair collisions=0; minimum lateral bbox clearance=3.420 mm
+- side=-1, angle=+12 deg: cassette pair collisions=0; minimum lateral bbox clearance=3.240 mm
+- side=-1, angle=+14 deg: cassette pair collisions=0; minimum lateral bbox clearance=3.106 mm
+- C banding guides, angle=000 deg: pair collision=0; zmin=99.000 mm; half-width=88.000 mm
+- C banding guides, angle=005 deg: pair collision=0; zmin=99.011 mm; half-width=88.056 mm
+- C banding guides, angle=010 deg: pair collision=0; zmin=99.046 mm; half-width=87.701 mm
+- C banding guides, angle=015 deg: pair collision=0; zmin=99.102 mm; half-width=86.936 mm
+- C banding guides, angle=020 deg: pair collision=0; zmin=99.181 mm; half-width=85.769 mm
+- C banding guides, angle=025 deg: pair collision=0; zmin=99.281 mm; half-width=84.208 mm
+- C banding guides, angle=030 deg: pair collision=0; zmin=99.402 mm; half-width=82.265 mm
+- C banding guides, angle=035 deg: pair collision=0; zmin=99.543 mm; half-width=79.955 mm
+- C banding guides, angle=040 deg: pair collision=0; zmin=99.702 mm; half-width=77.295 mm
+- C banding guides, angle=045 deg: pair collision=0; zmin=99.879 mm; half-width=74.305 mm
+- C banding guides, angle=050 deg: pair collision=0; zmin=100.072 mm; half-width=71.009 mm
+- C banding guides, angle=055 deg: pair collision=0; zmin=100.279 mm; half-width=67.431 mm
+- C banding guides, angle=060 deg: pair collision=0; zmin=100.500 mm; half-width=63.598 mm
+- C banding guides, angle=065 deg: pair collision=0; zmin=100.732 mm; half-width=59.540 mm
+- C banding guides, angle=070 deg: pair collision=0; zmin=100.974 mm; half-width=55.288 mm
+- C banding guides, angle=075 deg: pair collision=0; zmin=101.224 mm; half-width=50.874 mm
+- C banding guides, angle=078 deg: pair collision=0; zmin=101.376 mm; half-width=48.162 mm
+- C banding guides, angle=080 deg: pair collision=0; zmin=101.479 mm; half-width=46.331 mm
+- C banding guides, angle=085 deg: pair collision=0; zmin=101.739 mm; half-width=41.695 mm
+- C banding guides, angle=090 deg: pair collision=0; zmin=102.000 mm; half-width=37.000 mm
+- C banding guides, angle=095 deg: pair collision=0; zmin=101.739 mm; half-width=36.989 mm
+- C banding guides, angle=100 deg: pair collision=0; zmin=101.479 mm; half-width=36.954 mm
+- C banding guides, angle=105 deg: pair collision=0; zmin=101.224 mm; half-width=36.898 mm
+- C banding guides: verified 0..105 deg mirrored upward sweep; inward half-travel=51.102 mm
+- D carton fold paddles, angle=000 deg: pair collision=0; zmin=82.500 mm; half-width=47.000 mm
+- D carton fold paddles, angle=005 deg: pair collision=0; zmin=82.506 mm; half-width=47.032 mm
+- D carton fold paddles, angle=010 deg: pair collision=0; zmin=82.523 mm; half-width=46.865 mm
+- D carton fold paddles, angle=015 deg: pair collision=0; zmin=82.551 mm; half-width=46.502 mm
+- D carton fold paddles, angle=020 deg: pair collision=0; zmin=82.590 mm; half-width=45.945 mm
+- D carton fold paddles, angle=025 deg: pair collision=0; zmin=82.641 mm; half-width=45.198 mm
+- D carton fold paddles, angle=030 deg: pair collision=0; zmin=82.701 mm; half-width=44.267 mm
+- D carton fold paddles, angle=035 deg: pair collision=0; zmin=82.771 mm; half-width=43.158 mm
+- D carton fold paddles, angle=040 deg: pair collision=0; zmin=82.851 mm; half-width=41.881 mm
+- D carton fold paddles, angle=045 deg: pair collision=0; zmin=82.939 mm; half-width=40.445 mm
+- D carton fold paddles, angle=050 deg: pair collision=0; zmin=83.036 mm; half-width=38.862 mm
+- D carton fold paddles, angle=055 deg: pair collision=0; zmin=83.140 mm; half-width=37.142 mm
+- D carton fold paddles, angle=060 deg: pair collision=0; zmin=83.250 mm; half-width=35.299 mm
+- D carton fold paddles, angle=065 deg: pair collision=0; zmin=83.366 mm; half-width=33.348 mm
+- D carton fold paddles, angle=070 deg: pair collision=0; zmin=83.487 mm; half-width=31.302 mm
+- D carton fold paddles, angle=075 deg: pair collision=0; zmin=83.612 mm; half-width=29.178 mm
+- D carton fold paddles, angle=078 deg: pair collision=0; zmin=83.688 mm; half-width=27.873 mm
+- D carton fold paddles, angle=080 deg: pair collision=0; zmin=83.740 mm; half-width=26.992 mm
+- D carton fold paddles, angle=085 deg: pair collision=0; zmin=83.869 mm; half-width=24.760 mm
+- D carton fold paddles, angle=090 deg: pair collision=0; zmin=84.000 mm; half-width=22.500 mm
+- D carton fold paddles, angle=095 deg: pair collision=0; zmin=83.869 mm; half-width=22.494 mm
+- D carton fold paddles, angle=100 deg: pair collision=0; zmin=83.740 mm; half-width=22.477 mm
+- D carton fold paddles, angle=105 deg: pair collision=0; zmin=83.612 mm; half-width=22.449 mm
+- D carton fold paddles: verified 0..105 deg mirrored upward sweep; inward half-travel=24.551 mm
+- divert neutral unsupported gaps: internal=8.700 mm, end=9.750 mm; both below 10 mm cargo rule
+- main module transfer: 0.300 mm clearance per belt/bridge side
+- secondary C/D module transfer: 0.300 mm clearance per belt/bridge side
+- C powered branch: feet reach z=0 and foundation anchors terminate at foundation bottom z=-6.0 mm
+- D powered branch: feet reach z=0 and foundation anchors terminate at foundation bottom z=-6.0 mm
+- external sorter interface: feet reach z=0 and foundation anchors terminate at foundation bottom z=-6.0 mm
+- guarding/service: feet reach z=0 and foundation anchors terminate at foundation bottom z=-6.0 mm
+- compute cabinet: feet reach z=0 and foundation anchors terminate at foundation bottom z=-6.0 mm
+- distributed driver pods: feet reach z=0 and foundation anchors terminate at foundation bottom z=-6.0 mm
+- C oversize terminal: feet reach z=0 and foundation anchors terminate at foundation bottom z=-6.0 mm
+- D ZPA return/merge: feet reach z=0 and foundation anchors terminate at foundation bottom z=-6.0 mm
+- branch C: powered nosebar transfer + 4 powered belt stages + active centering + destination verified
+- branch C centering envelope: deck=60.0 mm, wheel free gap=56.0 mm, maximum routed width=50.0 mm, wheel/frame margin=3.0 mm
+- branch D: powered nosebar transfer + 4 powered belt stages + active centering + destination verified
+- branch D centering envelope: deck=38.0 mm, wheel free gap=38.0 mm, maximum routed width=32.0 mm, wheel/frame margin=12.0 mm
+- six-side scanner: 6 Camera Module 3 Wide models, 2 independently powered belts and 24.0 mm bottom optical window
+- distributed motor control: 7 supported RS485 pods x 2 dual TB6612FNG = 28 independent DC-motor channels
+- canonical hardware ledger: 16 photoeyes, 18 MG996R, 28 DC gearmotors, 100x 624ZZ, 7x 625ZZ; every M4x12 foundation screw has a heat-set insert and every M4x25 pivot has washer + nyloc
+- compute cabinet electrical clearance: 6 power bodies x 21 electronics bodies; boolean collisions=0
+- animatable state exports: C/D centering open/working/service, C banding open/tensioned/service and D carton stabilizer open/folded/service
+- completed secondary routes: C has two ZPA terminal zones; D has 6 return/merge ZPA zones and meets the main centerline with 1.00 mm lateral error
+- 25 powered conveyor sections: 50 one-solid printed drums, 50 separate steel shafts, 100 modeled 624ZZ bearings; bearing-seat radial clearance=0.20 mm, shaft/bore radial clearance=0.10 mm
+- invented 8-sector/8-bin sorter geometry absent
+- 8x8 modular foundation: 64 tiles, 112 underside joiner plates, 224 M4x12 joint screws and 224 modeled M4 joint heat-set inserts; individual tile bores and embedded inserts verified for 204 M4 + 70 M3 module anchors; minimum edge ligament=2.40 mm, minimum mixed-pilot ligament=2.87 mm
+- route B: all modeled objects contained over 1600x1600 mm modular foundation (Y offset -15 mm); bbox=1600.0x1600.0x215.0 mm
+- route C: all modeled objects contained over 1600x1600 mm modular foundation (Y offset -15 mm); bbox=1600.0x1600.0x215.0 mm
+- route D: all modeled objects contained over 1600x1600 mm modular foundation (Y offset -15 mm); bbox=1600.0x1600.0x215.0 mm
+- route endpoints: B=external Track-2 infeed; C=two-zone powered oversize/manual-pick terminal; D=stabilized ZPA return merged before Track-2 infeed
+- main sorter boundary: customer Track 2 / 400 directions shown only as external interface; no unsupported internal topology is fabricated
+- RH3D-PRT-001: STEP bbox round-trip delta=0.000000 mm
+- RH3D-PRT-042: STEP bbox round-trip delta=0.000000 mm
+- RH3D-PRT-061: STEP bbox round-trip delta=0.000000 mm
+- RH3D-ASM-040_divert_C_active: STEP bbox round-trip delta=0.000000 mm
+- RH3D-ASM-050_divert_D_active: STEP bbox round-trip delta=0.000000 mm
+- RH3D-ASM-000 route C: STEP bbox round-trip delta=0.000000 mm
+- MASTER_FULL_DETAIL exact-equivalence: solids=7362, hardware bodies=2248, bbox=1600.0x1600.0x215.0 mm, bbox delta=0.000000 mm, volume delta=0.000000 mm3; no LOD geometry
+- RH3D-PRT-001: exported STEP solid=1; valid=True; bbox delta=0.001522 mm (limit 0.05 mm)
+- RH3D-PRT-002: exported STEP solid=1; valid=True; bbox delta=0.001432 mm (limit 0.05 mm)
+- RH3D-PRT-003: exported STEP solid=1; valid=True; bbox delta=0.004476 mm (limit 0.05 mm)
+- RH3D-PRT-004: exported STEP solid=1; valid=True; bbox delta=0.006148 mm (limit 0.05 mm)
+- RH3D-PRT-005: exported STEP solid=1; valid=True; bbox delta=0.006148 mm (limit 0.05 mm)
+- RH3D-PRT-005B: exported STEP solid=1; valid=True; bbox delta=0.006148 mm (limit 0.05 mm)
+- RH3D-PRT-006: exported STEP solid=1; valid=True; bbox delta=0.006148 mm (limit 0.05 mm)
+- RH3D-PRT-007: exported STEP solid=1; valid=True; bbox delta=0.006148 mm (limit 0.05 mm)
+- RH3D-PRT-008-X01-Y01: exported STEP solid=1; valid=True; bbox delta=0.001969 mm (limit 0.05 mm)
+- RH3D-PRT-008-X01-Y02: exported STEP solid=1; valid=True; bbox delta=0.001969 mm (limit 0.05 mm)
+- RH3D-PRT-008-X01-Y03: exported STEP solid=1; valid=True; bbox delta=0.002328 mm (limit 0.05 mm)
+- RH3D-PRT-008-X01-Y04: exported STEP solid=1; valid=True; bbox delta=0.002328 mm (limit 0.05 mm)
+- RH3D-PRT-008-X01-Y05: exported STEP solid=1; valid=True; bbox delta=0.002328 mm (limit 0.05 mm)
+- RH3D-PRT-008-X01-Y06: exported STEP solid=1; valid=True; bbox delta=0.001969 mm (limit 0.05 mm)
+- RH3D-PRT-008-X01-Y07: exported STEP solid=1; valid=True; bbox delta=0.001969 mm (limit 0.05 mm)
+- RH3D-PRT-008-X01-Y08: exported STEP solid=1; valid=True; bbox delta=0.001969 mm (limit 0.05 mm)
+- RH3D-PRT-008-X02-Y01: exported STEP solid=1; valid=True; bbox delta=0.001969 mm (limit 0.05 mm)
+- RH3D-PRT-008-X02-Y02: exported STEP solid=1; valid=True; bbox delta=0.001969 mm (limit 0.05 mm)
+- RH3D-PRT-008-X02-Y03: exported STEP solid=1; valid=True; bbox delta=0.002328 mm (limit 0.05 mm)
+- RH3D-PRT-008-X02-Y04: exported STEP solid=1; valid=True; bbox delta=0.002328 mm (limit 0.05 mm)
+- RH3D-PRT-008-X02-Y05: exported STEP solid=1; valid=True; bbox delta=0.002328 mm (limit 0.05 mm)
+- RH3D-PRT-008-X02-Y06: exported STEP solid=1; valid=True; bbox delta=0.001969 mm (limit 0.05 mm)
+- RH3D-PRT-008-X02-Y07: exported STEP solid=1; valid=True; bbox delta=0.001969 mm (limit 0.05 mm)
+- RH3D-PRT-008-X02-Y08: exported STEP solid=1; valid=True; bbox delta=0.001969 mm (limit 0.05 mm)
+- RH3D-PRT-008-X03-Y01: exported STEP solid=1; valid=True; bbox delta=0.001969 mm (limit 0.05 mm)
+- RH3D-PRT-008-X03-Y02: exported STEP solid=1; valid=True; bbox delta=0.001969 mm (limit 0.05 mm)
+- RH3D-PRT-008-X03-Y03: exported STEP solid=1; valid=True; bbox delta=0.002328 mm (limit 0.05 mm)
+- RH3D-PRT-008-X03-Y04: exported STEP solid=1; valid=True; bbox delta=0.002328 mm (limit 0.05 mm)
+- RH3D-PRT-008-X03-Y05: exported STEP solid=1; valid=True; bbox delta=0.002328 mm (limit 0.05 mm)
+- RH3D-PRT-008-X03-Y06: exported STEP solid=1; valid=True; bbox delta=0.002328 mm (limit 0.05 mm)
+- RH3D-PRT-008-X03-Y07: exported STEP solid=1; valid=True; bbox delta=0.002328 mm (limit 0.05 mm)
+- RH3D-PRT-008-X03-Y08: exported STEP solid=1; valid=True; bbox delta=0.001969 mm (limit 0.05 mm)
+- RH3D-PRT-008-X04-Y01: exported STEP solid=1; valid=True; bbox delta=0.001969 mm (limit 0.05 mm)
+- RH3D-PRT-008-X04-Y02: exported STEP solid=1; valid=True; bbox delta=0.002328 mm (limit 0.05 mm)
+- RH3D-PRT-008-X04-Y03: exported STEP solid=1; valid=True; bbox delta=0.002328 mm (limit 0.05 mm)
+- RH3D-PRT-008-X04-Y04: exported STEP solid=1; valid=True; bbox delta=0.002328 mm (limit 0.05 mm)
+- RH3D-PRT-008-X04-Y05: exported STEP solid=1; valid=True; bbox delta=0.002329 mm (limit 0.05 mm)
+- RH3D-PRT-008-X04-Y06: exported STEP solid=1; valid=True; bbox delta=0.002328 mm (limit 0.05 mm)
+- RH3D-PRT-008-X04-Y07: exported STEP solid=1; valid=True; bbox delta=0.002328 mm (limit 0.05 mm)
+- RH3D-PRT-008-X04-Y08: exported STEP solid=1; valid=True; bbox delta=0.002328 mm (limit 0.05 mm)
+- RH3D-PRT-008-X05-Y01: exported STEP solid=1; valid=True; bbox delta=0.002328 mm (limit 0.05 mm)
+- RH3D-PRT-008-X05-Y02: exported STEP solid=1; valid=True; bbox delta=0.002328 mm (limit 0.05 mm)
+- RH3D-PRT-008-X05-Y03: exported STEP solid=1; valid=True; bbox delta=0.002328 mm (limit 0.05 mm)
+- RH3D-PRT-008-X05-Y04: exported STEP solid=1; valid=True; bbox delta=0.002328 mm (limit 0.05 mm)
+- RH3D-PRT-008-X05-Y05: exported STEP solid=1; valid=True; bbox delta=0.002328 mm (limit 0.05 mm)
+- RH3D-PRT-008-X05-Y06: exported STEP solid=1; valid=True; bbox delta=0.001969 mm (limit 0.05 mm)
+- RH3D-PRT-008-X05-Y07: exported STEP solid=1; valid=True; bbox delta=0.001969 mm (limit 0.05 mm)
+- RH3D-PRT-008-X05-Y08: exported STEP solid=1; valid=True; bbox delta=0.002328 mm (limit 0.05 mm)
+- RH3D-PRT-008-X06-Y01: exported STEP solid=1; valid=True; bbox delta=0.002328 mm (limit 0.05 mm)
+- RH3D-PRT-008-X06-Y02: exported STEP solid=1; valid=True; bbox delta=0.002328 mm (limit 0.05 mm)
+- RH3D-PRT-008-X06-Y03: exported STEP solid=1; valid=True; bbox delta=0.002328 mm (limit 0.05 mm)
+- RH3D-PRT-008-X06-Y04: exported STEP solid=1; valid=True; bbox delta=0.002328 mm (limit 0.05 mm)
+- RH3D-PRT-008-X06-Y05: exported STEP solid=1; valid=True; bbox delta=0.002328 mm (limit 0.05 mm)
+- RH3D-PRT-008-X06-Y06: exported STEP solid=1; valid=True; bbox delta=0.001969 mm (limit 0.05 mm)
+- RH3D-PRT-008-X06-Y07: exported STEP solid=1; valid=True; bbox delta=0.001969 mm (limit 0.05 mm)
+- RH3D-PRT-008-X06-Y08: exported STEP solid=1; valid=True; bbox delta=0.002328 mm (limit 0.05 mm)
+- RH3D-PRT-008-X07-Y01: exported STEP solid=1; valid=True; bbox delta=0.001969 mm (limit 0.05 mm)
+- RH3D-PRT-008-X07-Y02: exported STEP solid=1; valid=True; bbox delta=0.001969 mm (limit 0.05 mm)
+- RH3D-PRT-008-X07-Y03: exported STEP solid=1; valid=True; bbox delta=0.001969 mm (limit 0.05 mm)
+- RH3D-PRT-008-X07-Y04: exported STEP solid=1; valid=True; bbox delta=0.002328 mm (limit 0.05 mm)
+- RH3D-PRT-008-X07-Y05: exported STEP solid=1; valid=True; bbox delta=0.002328 mm (limit 0.05 mm)
+- RH3D-PRT-008-X07-Y06: exported STEP solid=1; valid=True; bbox delta=0.001969 mm (limit 0.05 mm)
+- RH3D-PRT-008-X07-Y07: exported STEP solid=1; valid=True; bbox delta=0.001969 mm (limit 0.05 mm)
+- RH3D-PRT-008-X07-Y08: exported STEP solid=1; valid=True; bbox delta=0.001969 mm (limit 0.05 mm)
+- RH3D-PRT-008-X08-Y01: exported STEP solid=1; valid=True; bbox delta=0.001969 mm (limit 0.05 mm)
+- RH3D-PRT-008-X08-Y02: exported STEP solid=1; valid=True; bbox delta=0.001969 mm (limit 0.05 mm)
+- RH3D-PRT-008-X08-Y03: exported STEP solid=1; valid=True; bbox delta=0.001969 mm (limit 0.05 mm)
+- RH3D-PRT-008-X08-Y04: exported STEP solid=1; valid=True; bbox delta=0.002328 mm (limit 0.05 mm)
+- RH3D-PRT-008-X08-Y05: exported STEP solid=1; valid=True; bbox delta=0.002328 mm (limit 0.05 mm)
+- RH3D-PRT-008-X08-Y06: exported STEP solid=1; valid=True; bbox delta=0.001969 mm (limit 0.05 mm)
+- RH3D-PRT-008-X08-Y07: exported STEP solid=1; valid=True; bbox delta=0.001969 mm (limit 0.05 mm)
+- RH3D-PRT-008-X08-Y08: exported STEP solid=1; valid=True; bbox delta=0.001969 mm (limit 0.05 mm)
+- RH3D-PRT-009: exported STEP solid=1; valid=True; bbox delta=0.002328 mm (limit 0.05 mm)
+- RH3D-PRT-011: exported STEP solid=1; valid=True; bbox delta=0.009263 mm (limit 0.05 mm)
+- RH3D-PRT-012: exported STEP solid=1; valid=True; bbox delta=0.000000 mm (limit 0.05 mm)
+- RH3D-PRT-013: exported STEP solid=1; valid=True; bbox delta=0.000000 mm (limit 0.05 mm)
+- RH3D-PRT-021: exported STEP solid=1; valid=True; bbox delta=0.009263 mm (limit 0.05 mm)
+- RH3D-PRT-022: exported STEP solid=1; valid=True; bbox delta=0.000000 mm (limit 0.05 mm)
+- RH3D-PRT-023: exported STEP solid=1; valid=True; bbox delta=0.000985 mm (limit 0.05 mm)
+- RH3D-PRT-024: exported STEP solid=1; valid=True; bbox delta=0.002686 mm (limit 0.05 mm)
+- RH3D-PRT-025: exported STEP solid=1; valid=True; bbox delta=0.001550 mm (limit 0.05 mm)
+- RH3D-PRT-026: exported STEP solid=1; valid=True; bbox delta=0.001522 mm (limit 0.05 mm)
+- RH3D-PRT-027: exported STEP solid=1; valid=True; bbox delta=0.000761 mm (limit 0.05 mm)
+- RH3D-PRT-031: exported STEP solid=1; valid=True; bbox delta=0.009263 mm (limit 0.05 mm)
+- RH3D-PRT-032: exported STEP solid=1; valid=True; bbox delta=0.000000 mm (limit 0.05 mm)
+- RH3D-PRT-033: exported STEP solid=1; valid=True; bbox delta=0.003953 mm (limit 0.05 mm)
+- RH3D-PRT-034: exported STEP solid=1; valid=True; bbox delta=0.001522 mm (limit 0.05 mm)
+- RH3D-PRT-041: exported STEP solid=1; valid=True; bbox delta=0.001522 mm (limit 0.05 mm)
+- RH3D-PRT-042: exported STEP solid=1; valid=True; bbox delta=0.001838 mm (limit 0.05 mm)
+- RH3D-PRT-043: exported STEP solid=1; valid=True; bbox delta=0.003581 mm (limit 0.05 mm)
+- RH3D-PRT-044: exported STEP solid=1; valid=True; bbox delta=0.003514 mm (limit 0.05 mm)
+- RH3D-PRT-045: exported STEP solid=1; valid=True; bbox delta=0.003514 mm (limit 0.05 mm)
+- RH3D-PRT-046: exported STEP solid=1; valid=True; bbox delta=0.000761 mm (limit 0.05 mm)
+- RH3D-PRT-047: exported STEP solid=1; valid=True; bbox delta=0.003074 mm (limit 0.05 mm)
+- RH3D-PRT-051: exported STEP solid=1; valid=True; bbox delta=0.001522 mm (limit 0.05 mm)
+- RH3D-PRT-054: exported STEP solid=1; valid=True; bbox delta=0.003602 mm (limit 0.05 mm)
+- RH3D-PRT-061: exported STEP solid=1; valid=True; bbox delta=0.003316 mm (limit 0.05 mm)
+- RH3D-PRT-062: exported STEP solid=1; valid=True; bbox delta=0.009263 mm (limit 0.05 mm)
+- RH3D-PRT-063: exported STEP solid=1; valid=True; bbox delta=0.009263 mm (limit 0.05 mm)
+- RH3D-PRT-064: exported STEP solid=1; valid=True; bbox delta=0.009263 mm (limit 0.05 mm)
+- RH3D-PRT-065: exported STEP solid=1; valid=True; bbox delta=0.009263 mm (limit 0.05 mm)
+- RH3D-PRT-066: exported STEP solid=1; valid=True; bbox delta=0.000000 mm (limit 0.05 mm)
+- RH3D-PRT-067: exported STEP solid=1; valid=True; bbox delta=0.000000 mm (limit 0.05 mm)
+- RH3D-PRT-068: exported STEP solid=1; valid=True; bbox delta=0.000000 mm (limit 0.05 mm)
+- RH3D-PRT-069: exported STEP solid=1; valid=True; bbox delta=0.000000 mm (limit 0.05 mm)
+- RH3D-PRT-070: exported STEP solid=1; valid=True; bbox delta=0.000761 mm (limit 0.05 mm)
+- RH3D-PRT-071: exported STEP solid=1; valid=True; bbox delta=0.006148 mm (limit 0.05 mm)
+- RH3D-PRT-072: exported STEP solid=1; valid=True; bbox delta=0.009263 mm (limit 0.05 mm)
+- RH3D-PRT-073: exported STEP solid=1; valid=True; bbox delta=0.009263 mm (limit 0.05 mm)
+- RH3D-PRT-074: exported STEP solid=1; valid=True; bbox delta=0.009263 mm (limit 0.05 mm)
+- RH3D-PRT-075: exported STEP solid=1; valid=True; bbox delta=0.009263 mm (limit 0.05 mm)
+- RH3D-PRT-076: exported STEP solid=1; valid=True; bbox delta=0.000000 mm (limit 0.05 mm)
+- RH3D-PRT-077: exported STEP solid=1; valid=True; bbox delta=0.000000 mm (limit 0.05 mm)
+- RH3D-PRT-078: exported STEP solid=1; valid=True; bbox delta=0.000000 mm (limit 0.05 mm)
+- RH3D-PRT-079: exported STEP solid=1; valid=True; bbox delta=0.000000 mm (limit 0.05 mm)
+- RH3D-PRT-081: exported STEP solid=1; valid=True; bbox delta=0.009263 mm (limit 0.05 mm)
+- RH3D-PRT-082: exported STEP solid=1; valid=True; bbox delta=0.000000 mm (limit 0.05 mm)
+- RH3D-PRT-083: exported STEP solid=1; valid=True; bbox delta=0.007385 mm (limit 0.05 mm)
+- RH3D-PRT-084: exported STEP solid=1; valid=True; bbox delta=0.000761 mm (limit 0.05 mm)
+- RH3D-PRT-085: exported STEP solid=1; valid=True; bbox delta=0.004476 mm (limit 0.05 mm)
+- RH3D-PRT-086: exported STEP solid=1; valid=True; bbox delta=0.004476 mm (limit 0.05 mm)
+- RH3D-PRT-087: exported STEP solid=1; valid=True; bbox delta=0.006148 mm (limit 0.05 mm)
+- RH3D-PRT-088: exported STEP solid=1; valid=True; bbox delta=0.006148 mm (limit 0.05 mm)
+- RH3D-PRT-089: exported STEP solid=1; valid=True; bbox delta=0.006148 mm (limit 0.05 mm)
+- RH3D-PRT-090: exported STEP solid=1; valid=True; bbox delta=0.006148 mm (limit 0.05 mm)
+- RH3D-PRT-091: exported STEP solid=1; valid=True; bbox delta=0.009263 mm (limit 0.05 mm)
+- RH3D-PRT-092: exported STEP solid=1; valid=True; bbox delta=0.001373 mm (limit 0.05 mm)
+- RH3D-PRT-093: exported STEP solid=1; valid=True; bbox delta=0.001522 mm (limit 0.05 mm)
+- RH3D-PRT-094: exported STEP solid=1; valid=True; bbox delta=0.000000 mm (limit 0.05 mm)
+- RH3D-PRT-095: exported STEP solid=1; valid=True; bbox delta=0.000000 mm (limit 0.05 mm)
+- RH3D-PRT-096: exported STEP solid=1; valid=True; bbox delta=0.000000 mm (limit 0.05 mm)
+- RH3D-PRT-097: exported STEP solid=1; valid=True; bbox delta=0.083109 mm (limit 0.10 mm)
+- RH3D-PRT-098: exported STEP solid=1; valid=True; bbox delta=0.083109 mm (limit 0.10 mm)
+- RH3D-PRT-099: exported STEP solid=1; valid=True; bbox delta=0.043823 mm (limit 0.10 mm)
+- RH3D-PRT-101: exported STEP solid=1; valid=True; bbox delta=0.000985 mm (limit 0.05 mm)
+- RH3D-PRT-102: exported STEP solid=1; valid=True; bbox delta=0.000000 mm (limit 0.05 mm)
+- RH3D-PRT-103: exported STEP solid=1; valid=True; bbox delta=0.000761 mm (limit 0.05 mm)
+- RH3D-PRT-104: exported STEP solid=1; valid=True; bbox delta=0.001522 mm (limit 0.05 mm)
+- RH3D-PRT-105: exported STEP solid=1; valid=True; bbox delta=0.009890 mm (limit 0.05 mm)
+- RH3D-PRT-106: exported STEP solid=1; valid=True; bbox delta=0.055152 mm (limit 0.10 mm)
+- RH3D-PRT-107: exported STEP solid=1; valid=True; bbox delta=0.033197 mm (limit 0.10 mm)
+- RH3D-PRT-108: exported STEP solid=1; valid=True; bbox delta=0.052260 mm (limit 0.10 mm)
+- RH3D-PRT-109: exported STEP solid=1; valid=True; bbox delta=0.035856 mm (limit 0.10 mm)
+- RH3D-PRT-110: exported STEP solid=1; valid=True; bbox delta=0.035856 mm (limit 0.10 mm)
+- RH3D-PRT-111: exported STEP solid=1; valid=True; bbox delta=0.028909 mm (limit 0.10 mm)
+- RH3D-PRT-112: exported STEP solid=1; valid=True; bbox delta=0.068980 mm (limit 0.10 mm)
+- RH3D-PRT-113: exported STEP solid=1; valid=True; bbox delta=0.043209 mm (limit 0.10 mm)
+- RH3D-PRT-114: exported STEP solid=1; valid=True; bbox delta=0.001522 mm (limit 0.05 mm)
+- RH3D-PRT-115: exported STEP solid=1; valid=True; bbox delta=0.001522 mm (limit 0.05 mm)
+- RH3D-PRT-116: exported STEP solid=1; valid=True; bbox delta=0.001522 mm (limit 0.05 mm)
+- RH3D-PRT-117: exported STEP solid=1; valid=True; bbox delta=0.001522 mm (limit 0.05 mm)
+- RH3D-PRT-118: exported STEP solid=1; valid=True; bbox delta=0.001522 mm (limit 0.05 mm)
+- RH3D-PRT-119: exported STEP solid=1; valid=True; bbox delta=0.002417 mm (limit 0.05 mm)
+- RH3D-PRT-120: exported STEP solid=1; valid=True; bbox delta=0.002417 mm (limit 0.05 mm)
+- RH3D-PRT-121: exported STEP solid=1; valid=True; bbox delta=0.009635 mm (limit 0.05 mm)
+- RH3D-PRT-122: exported STEP solid=1; valid=True; bbox delta=0.000000 mm (limit 0.05 mm)
+- RH3D-PRT-123: exported STEP solid=1; valid=True; bbox delta=0.000000 mm (limit 0.05 mm)
+- RH3D-PRT-124: exported STEP solid=1; valid=True; bbox delta=0.001969 mm (limit 0.05 mm)
+- RH3D-PRT-125: exported STEP solid=1; valid=True; bbox delta=0.004392 mm (limit 0.05 mm)
+- RH3D-PRT-126: exported STEP solid=1; valid=True; bbox delta=0.000985 mm (limit 0.05 mm)
+- RH3D-PRT-127: exported STEP solid=1; valid=True; bbox delta=0.009263 mm (limit 0.05 mm)
+- RH3D-PRT-128: exported STEP solid=1; valid=True; bbox delta=0.000000 mm (limit 0.05 mm)
+- RH3D-PRT-129: exported STEP solid=1; valid=True; bbox delta=0.009263 mm (limit 0.05 mm)
+- RH3D-PRT-130: exported STEP solid=1; valid=True; bbox delta=0.009263 mm (limit 0.05 mm)
+- RH3D-PRT-131: exported STEP solid=1; valid=True; bbox delta=0.009263 mm (limit 0.05 mm)
+- RH3D-PRT-132: exported STEP solid=1; valid=True; bbox delta=0.000000 mm (limit 0.05 mm)
+- RH3D-PRT-133: exported STEP solid=1; valid=True; bbox delta=0.000000 mm (limit 0.05 mm)
+- RH3D-PRT-134: exported STEP solid=1; valid=True; bbox delta=0.000000 mm (limit 0.05 mm)
+- RH3D-PRT-135: exported STEP solid=1; valid=True; bbox delta=0.000985 mm (limit 0.05 mm)
+- RH3D-PRT-136: exported STEP solid=1; valid=True; bbox delta=0.001522 mm (limit 0.05 mm)
+- RH3D-PRT-137: exported STEP solid=1; valid=True; bbox delta=0.003133 mm (limit 0.05 mm)
+- RH3D-PRT-138: exported STEP solid=1; valid=True; bbox delta=0.006148 mm (limit 0.05 mm)
+- RH3D-PRT-139: exported STEP solid=1; valid=True; bbox delta=0.006148 mm (limit 0.05 mm)
+- RH3D-PRT-140: exported STEP solid=1; valid=True; bbox delta=0.006148 mm (limit 0.05 mm)
+- RH3D-PRT-141: exported STEP solid=1; valid=True; bbox delta=0.000985 mm (limit 0.05 mm)
+- RH3D-PRT-142: exported STEP solid=1; valid=True; bbox delta=0.005371 mm (limit 0.05 mm)
+- RH3D-PRT-143: exported STEP solid=1; valid=True; bbox delta=0.001834 mm (limit 0.05 mm)
+- RH3D-PRT-144: exported STEP solid=1; valid=True; bbox delta=0.001834 mm (limit 0.05 mm)
+- RH3D-PRT-145: exported STEP solid=1; valid=True; bbox delta=0.001834 mm (limit 0.05 mm)
+- RH3D-PRT-146: exported STEP solid=1; valid=True; bbox delta=0.001834 mm (limit 0.05 mm)
+- RH3D-PRT-147: exported STEP solid=1; valid=True; bbox delta=0.003553 mm (limit 0.05 mm)
+- RH3D-PRT-148: exported STEP solid=1; valid=True; bbox delta=0.002962 mm (limit 0.05 mm)
+- RH3D-PRT-149: exported STEP solid=1; valid=True; bbox delta=0.003269 mm (limit 0.05 mm)
+- RH3D-PRT-150: exported STEP solid=1; valid=True; bbox delta=0.002503 mm (limit 0.05 mm)
+- RH3D-PRT-151: exported STEP solid=1; valid=True; bbox delta=0.001522 mm (limit 0.05 mm)
+- RH3D-PRT-152: exported STEP solid=1; valid=True; bbox delta=0.003133 mm (limit 0.05 mm)
+- RH3D-PRT-153: exported STEP solid=1; valid=True; bbox delta=0.003133 mm (limit 0.05 mm)
+- RH3D-PRT-154: exported STEP solid=1; valid=True; bbox delta=0.013427 mm (limit 0.05 mm)
+- RH3D-PRT-155: exported STEP solid=1; valid=True; bbox delta=0.000761 mm (limit 0.05 mm)
+- RH3D-PRT-156: exported STEP solid=1; valid=True; bbox delta=0.000985 mm (limit 0.05 mm)
+- RH3D-PRT-157: exported STEP solid=1; valid=True; bbox delta=0.002740 mm (limit 0.05 mm)
+- RH3D-PRT-158: exported STEP solid=1; valid=True; bbox delta=0.001522 mm (limit 0.05 mm)
+- RH3D-PRT-159: exported STEP solid=1; valid=True; bbox delta=0.000966 mm (limit 0.05 mm)
+- RH3D-PRT-160: exported STEP solid=1; valid=True; bbox delta=0.000985 mm (limit 0.05 mm)
+- RH3D-PRT-161: exported STEP solid=1; valid=True; bbox delta=0.000985 mm (limit 0.05 mm)
+- RH3D-PRT-162: exported STEP solid=1; valid=True; bbox delta=0.041543 mm (limit 0.10 mm)
+- RH3D-PRT-001: STL facets=860; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-002: STL facets=1332; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-003: STL facets=840; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-004: STL facets=1008; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-005: STL facets=1008; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-005B: STL facets=1008; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-006: STL facets=1008; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-007: STL facets=1008; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X01-Y01: STL facets=1708; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X01-Y02: STL facets=1708; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X01-Y03: STL facets=2556; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X01-Y04: STL facets=6796; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X01-Y05: STL facets=2556; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X01-Y06: STL facets=1708; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X01-Y07: STL facets=1708; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X01-Y08: STL facets=1708; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X02-Y01: STL facets=1708; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X02-Y02: STL facets=1708; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X02-Y03: STL facets=2556; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X02-Y04: STL facets=7644; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X02-Y05: STL facets=3404; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X02-Y06: STL facets=1708; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X02-Y07: STL facets=1708; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X02-Y08: STL facets=1708; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X03-Y01: STL facets=1708; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X03-Y02: STL facets=1708; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X03-Y03: STL facets=3404; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X03-Y04: STL facets=6372; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X03-Y05: STL facets=2980; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X03-Y06: STL facets=3404; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X03-Y07: STL facets=3404; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X03-Y08: STL facets=1708; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X04-Y01: STL facets=4252; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X04-Y02: STL facets=4676; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X04-Y03: STL facets=4676; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X04-Y04: STL facets=2556; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X04-Y05: STL facets=3928; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X04-Y06: STL facets=5100; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X04-Y07: STL facets=7220; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X04-Y08: STL facets=10612; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X05-Y01: STL facets=6372; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X05-Y02: STL facets=7644; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X05-Y03: STL facets=3404; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X05-Y04: STL facets=4252; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X05-Y05: STL facets=2556; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X05-Y06: STL facets=1708; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X05-Y07: STL facets=1708; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X05-Y08: STL facets=6796; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X06-Y01: STL facets=8916; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X06-Y02: STL facets=5948; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X06-Y03: STL facets=8068; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X06-Y04: STL facets=10296; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X06-Y05: STL facets=5100; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X06-Y06: STL facets=1708; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X06-Y07: STL facets=1708; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X06-Y08: STL facets=3404; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X07-Y01: STL facets=1708; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X07-Y02: STL facets=1708; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X07-Y03: STL facets=1708; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X07-Y04: STL facets=4252; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X07-Y05: STL facets=3404; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X07-Y06: STL facets=1708; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X07-Y07: STL facets=1708; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X07-Y08: STL facets=1708; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X08-Y01: STL facets=1708; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X08-Y02: STL facets=1708; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X08-Y03: STL facets=1708; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X08-Y04: STL facets=3828; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X08-Y05: STL facets=2980; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X08-Y06: STL facets=1708; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X08-Y07: STL facets=1708; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-008-X08-Y08: STL facets=1708; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-009: STL facets=860; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-011: STL facets=5376; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-012: STL facets=52; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-013: STL facets=36; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-021: STL facets=5376; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-022: STL facets=60; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-023: STL facets=1872; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-024: STL facets=2588; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-025: STL facets=888; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-026: STL facets=1728; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-027: STL facets=904; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-031: STL facets=5376; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-032: STL facets=52; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-033: STL facets=1276; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-034: STL facets=868; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-041: STL facets=6316; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-042: STL facets=2050; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-043: STL facets=840; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-044: STL facets=428; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-045: STL facets=2972; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-046: STL facets=1756; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-047: STL facets=1276; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-051: STL facets=6316; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-054: STL facets=512; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-061: STL facets=1980; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-062: STL facets=5376; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-063: STL facets=5376; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-064: STL facets=5376; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-065: STL facets=5376; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-066: STL facets=60; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-067: STL facets=76; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-068: STL facets=60; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-069: STL facets=60; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-070: STL facets=2404; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-071: STL facets=1008; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-072: STL facets=5376; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-073: STL facets=5376; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-074: STL facets=5376; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-075: STL facets=5376; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-076: STL facets=60; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-077: STL facets=76; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-078: STL facets=60; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-079: STL facets=60; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-081: STL facets=5376; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-082: STL facets=76; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-083: STL facets=1680; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-084: STL facets=2832; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-085: STL facets=840; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-086: STL facets=840; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-087: STL facets=1008; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-088: STL facets=1008; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-089: STL facets=1008; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-090: STL facets=1008; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-091: STL facets=5376; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-092: STL facets=892; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-093: STL facets=860; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-094: STL facets=104; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-095: STL facets=12; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-096: STL facets=24; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-097: STL facets=11176; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-098: STL facets=10528; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-099: STL facets=10204; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-101: STL facets=876; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-102: STL facets=212; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-103: STL facets=1744; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-104: STL facets=860; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-105: STL facets=2104; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-106: STL facets=1666; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-107: STL facets=5038; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-108: STL facets=5808; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-109: STL facets=3050; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-110: STL facets=2408; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-111: STL facets=3764; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-112: STL facets=9820; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-113: STL facets=10110; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-114: STL facets=860; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-115: STL facets=860; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-116: STL facets=860; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-117: STL facets=860; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-118: STL facets=860; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-119: STL facets=3120; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-120: STL facets=3120; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-121: STL facets=1970; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-122: STL facets=28; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-123: STL facets=56; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-124: STL facets=876; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-125: STL facets=1276; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-126: STL facets=2032; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-127: STL facets=5376; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-128: STL facets=60; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-129: STL facets=5376; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-130: STL facets=5376; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-131: STL facets=5376; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-132: STL facets=60; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-133: STL facets=60; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-134: STL facets=60; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-135: STL facets=1884; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-136: STL facets=1708; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-137: STL facets=840; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-138: STL facets=1008; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-139: STL facets=1008; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-140: STL facets=1008; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-141: STL facets=916; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-142: STL facets=3020; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-143: STL facets=2684; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-144: STL facets=2684; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-145: STL facets=2684; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-146: STL facets=2684; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-147: STL facets=416; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-148: STL facets=416; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-149: STL facets=416; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-150: STL facets=416; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-151: STL facets=3504; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-152: STL facets=1260; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-153: STL facets=1680; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-154: STL facets=9320; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-155: STL facets=1728; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-156: STL facets=2644; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-157: STL facets=4156; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-158: STL facets=1708; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-159: STL facets=252; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-160: STL facets=2644; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-161: STL facets=888; watertight edge-use=2; components=1; degenerate=0
+- RH3D-PRT-162: STL facets=9916; watertight edge-use=2; components=1; degenerate=0
+
+## Limit of validation
+
+BREP validity, print envelopes, STEP round-trip and sampled geometric collisions are checked.
+Real torque, friction, product dynamics, servo backlash, FDM shrinkage and slicer profiles still require
+a calibration coupon and physical or Gazebo/Shapr3D validation. Customer PDF classifies the real cargo
+down to 10 x 10 x 2 mm; the 1:10 demonstrator cannot reproduce a 0.2 mm-thick scaled parcel as a robust
+FDM test article, so physical demo cargo must be defined separately from the classification threshold.
+The external sorter housing is an integration envelope, not a claim about the undisclosed internal
+mechanism of the Robozon Track-2 sorter.
+The C strap stabilizer and D carton stabilizer are mechanically animated demonstrator concepts.
+Strap tension and seal/cut force, cardboard grain direction, folding force, tape adhesion and recovery
+from a failed consumable feed require a physical DOE before either cell can be represented as
+production packaging equipment.

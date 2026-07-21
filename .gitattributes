@@ -8,3 +8,6 @@
 *.bag binary
 *.db3 binary
 
+# Exact RevD assembly artifacts exceed GitHub's regular-blob limit.
+tz/print_ready_cad/generated_revD/step/assemblies/*.step filter=lfs diff=lfs merge=lfs -text
+tz/print_ready_cad/generated_revD/step/assemblies/*.glb filter=lfs diff=lfs merge=lfs -text
